@@ -40,6 +40,7 @@ async function handle(f: File) {
     $('summary').textContent = summarize(info);
     $('hexdump').textContent = info.hexdump;
     $('result').hidden = false;
+    $('placeholder').hidden = true;
   } catch (e) {
     $('error').textContent = (e as Error).message;
   }

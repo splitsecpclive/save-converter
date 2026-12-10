@@ -21,6 +21,43 @@
 <h1>Split/Second save converter</h1>
 <p class="lead">Convert, inspect and rename Split/Second saves between the retail, Revised and Reloaded releases. Everything runs in your browser; nothing is uploaded. Part of the <a href="https://splitsecpclive.went.tf/">Split/Second community server</a>.</p>
 <label id="drop"><input id="file" type="file" accept=".sav" hidden>Drop a <code>.sav</code> file here or click to choose</label>
+<section id="placeholder" aria-label="Example of what is shown">
+  <div class="card preview">
+    <p class="tag">Preview: this is what you'll see once you pick a save</p>
+    <p>Detected: <strong>retail</strong>; profile: <strong>YourProfileName (in file)</strong></p>
+    <div><button type="button" disabled>Convert to revised</button> <span class="muted">(only the conversions that apply to your save are offered)</span></div>
+    <p><label>New profile name <input type="text" value="YourProfileName" disabled></label> <button type="button" disabled>Rename profile</button></p>
+  </div>
+  <div class="card preview">
+    <h2>Contents</h2>
+    <pre>Variant: retail
+Size: 57543 bytes (34.3% zero)
+Version words: 4.3
+Magic: 0xcdab0df0; trailer deaddcba x3: present
+Text strings (n):
+  0x25ee: YourProfileName
+  0x...: Controller Config
+  ...</pre>
+    <p class="muted">Plus a hex dump of the decrypted save. Nothing leaves your browser.</p>
+  </div>
+</section>
+<section class="card" id="where">
+  <h2>Where is my save file?</h2>
+  <p>Each profile is one file named <code>_&lt;hex of the profile name&gt;.sav</code>, for example profile <code>WentTheFox</code> is <code>_57656e74546865466f78.sav</code>. Copy it somewhere safe before you change anything.</p>
+  <details open><summary>Windows (Steam retail)</summary>
+    <p>Press <kbd>Win</kbd>+<kbd>R</kbd>, paste this and press Enter. File Explorer opens the folder:</p>
+    <pre>%USERPROFILE%\Documents\Disney Interactive Studios\Split Second</pre>
+    <p>If your Documents folder was moved (OneDrive or another drive), open <em>Documents</em> in File Explorer instead and go to <code>Disney Interactive Studios</code> › <code>Split Second</code>.</p>
+  </details>
+  <details><summary>Linux: Steam retail (Proton)</summary>
+    <pre>~/.local/share/Steam/steamapps/compatdata/297860/pfx/drive_c/users/steamuser/Documents/Disney Interactive Studios/Split Second/</pre>
+    <p><code>.local</code> is hidden: in your file manager press <kbd>Ctrl</kbd>+<kbd>H</kbd>, or paste the path with <kbd>Ctrl</kbd>+<kbd>L</kbd>. If you use the Flatpak version of Steam, start from <code>~/.var/app/com.valvesoftware.Steam/.local/share/Steam/</code> instead. <code>297860</code> is the game's Steam app ID.</p>
+  </details>
+  <details><summary>Linux: Revised</summary>
+    <pre>~/Documents/Disney Interactive Studios/Split Second/</pre>
+  </details>
+  <p class="muted">After converting or renaming, put the result in the folder of the game that should load it, under the file name the page gives you.</p>
+</section>
 <section id="result" hidden>
   <div class="card">
     <p>Detected: <strong id="variant"></strong>; profile: <strong id="profile"></strong></p>
@@ -35,5 +72,10 @@
 </section>
 <p id="error" role="alert"></p>
 </main>
-<footer>Fan-made tool, not affiliated with the game's publisher. <a href="https://splitsecpclive.went.tf/">Split/Second community server</a> · <a href="https://github.com/splitsecpclive/save-converter">Source</a></footer>
+<footer class="site-footer">
+  <div class="card footer-card">
+    <p class="small">An unofficial community project, not affiliated with or endorsed by Disney or Black Rock Studio. Split/Second and its trademarks belong to their owners.</p>
+    <p class="small">Built by <a href="https://went.tf" class="credit"><img src="https://gravatar.com/avatar/f341ebe7cfc73b35ff4ec66897b5c30d?size=64" alt="" width="24" height="24">WentTheFox</a> &middot; <a href="https://splitsecpclive.went.tf/legal">Terms &amp; Privacy</a> &middot; <a href="https://github.com/splitsecpclive/save-converter">Source</a></p>
+  </div>
+</footer>
 <script type="module" src="/src/main.ts"></script></body></html>
