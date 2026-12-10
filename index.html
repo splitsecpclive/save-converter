@@ -58,9 +58,9 @@ Text strings (n):
   <h2>Where is my save file?</h2>
   <p>Each profile is one file named <code>_&lt;hex of the profile name&gt;.sav</code>, for example profile <code>WentTheFox</code> is <code>_57656e74546865466f78.sav</code>. Copy it somewhere safe before you change anything.</p>
   <details open><summary>Windows (Steam retail)</summary>
-    <p>Press <kbd>Win</kbd>+<kbd>R</kbd>, paste this and press Enter. File Explorer opens the folder:</p>
-    <pre>%USERPROFILE%\Documents\Disney Interactive Studios\Split Second</pre>
-    <p>If your Documents folder was moved (OneDrive or another drive), open <em>Documents</em> in File Explorer instead and go to <code>Disney Interactive Studios</code> › <code>Split Second</code>.</p>
+    <p>Press <kbd>Win</kbd>+<kbd>R</kbd>, paste this and press Enter. File Explorer opens the folder wherever your Documents folder actually is (moved to another drive, OneDrive and so on):</p>
+    <pre>shell:Personal\Disney Interactive Studios\Split Second</pre>
+    <p>If that says the folder doesn't exist, run <code>shell:Personal</code> on its own to see where your Documents folder is, then go to <code>Disney Interactive Studios</code> &rsaquo; <code>Split Second</code> inside it. The default location is <code>C:\Users\&lt;you&gt;\Documents</code>, but yours may differ.</p>
   </details>
   <details><summary>Linux: Steam retail (Proton)</summary>
     <pre>~/.local/share/Steam/steamapps/compatdata/297860/pfx/drive_c/users/steamuser/Documents/Disney Interactive Studios/Split Second/</pre>

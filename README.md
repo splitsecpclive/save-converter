@@ -21,7 +21,7 @@ The file is called `_<hex of the profile name>.sav` (profile `WentTheFox` is `_5
 
 | Game | Folder |
 |---|---|
-| Steam retail, Windows | `Documents\Disney Interactive Studios\Split Second\` |
+| Steam retail, Windows | `Documents\Disney Interactive Studios\Split Second\` (Win+R: `shell:Personal\Disney Interactive Studios\Split Second` follows a moved Documents folder) |
 | Steam retail, Linux (Proton) | `~/.local/share/Steam/steamapps/compatdata/297860/pfx/drive_c/users/steamuser/Documents/Disney Interactive Studios/Split Second/` |
 | Revised, Linux | `~/Documents/Disney Interactive Studios/Split Second/` |
 
