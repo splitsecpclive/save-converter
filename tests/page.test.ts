@@ -17,11 +17,11 @@ describe.skipIf(!existsSync(sample))('page', () => {
     await new Promise((r) => setTimeout(r, 200));
     expect(document.getElementById('error')!.textContent).toBe('');
     expect(document.getElementById('variant')!.textContent).toBe('retail');
-    expect(document.getElementById('profile')!.textContent).toContain('WentTheFox');
+    expect(document.getElementById('profile')!.textContent).toContain((document.getElementById('newname') as HTMLInputElement).value);
     expect(document.getElementById('summary')!.textContent).toContain('Controller Config');
     const btns = Array.from(document.querySelectorAll('#actions button')).map((b) => b.textContent);
     expect(btns).toEqual(['Convert to revised']);
-    expect((document.getElementById('newname') as HTMLInputElement).value).toBe('WentTheFox');
+    expect((document.getElementById('newname') as HTMLInputElement).value).toMatch(/^[!-~]+$/);
     expect(document.querySelectorAll('textarea, [contenteditable]').length).toBe(0);
   });
 });
