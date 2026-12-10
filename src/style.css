@@ -25,7 +25,6 @@ pre{background:rgba(0,0,0,.6);padding:.5rem;overflow:auto;font-size:12px;max-hei
 code{color:var(--orange-text)}
 summary{cursor:pointer}
 .muted{color:rgba(222,226,230,.6);font-size:.875rem}
-.tag{margin:0 0 .5rem;color:var(--orange-text);font-size:.875rem;text-transform:uppercase;letter-spacing:.04em}
 .preview{opacity:.65;border-style:dashed}
 .preview button,.preview input{pointer-events:none}
 button:disabled{opacity:.6;cursor:default}
@@ -39,3 +38,7 @@ details{margin:.5rem 0}
 .credit img{border-radius:50%}
 #drop{background:rgba(0,0,0,.25);border-radius:.5rem}
 .intro h1{margin-top:0}.intro .lead{margin-top:0}
+.preview-block{opacity:.65;margin-top:1rem;padding-top:.5rem;border-top:1px dashed rgba(255,255,255,.2);pointer-events:none}
+.preview-block p:first-child{margin-top:.5rem}
+#detected{margin-top:1rem}
+[hidden]{display:none!important}

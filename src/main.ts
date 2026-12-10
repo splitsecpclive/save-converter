@@ -10,7 +10,9 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 
 async function handle(f: File) {
   $('error').textContent = '';
-  $('result').hidden = true;
+  for (const id of ['result', 'detected']) $(id).hidden = true;
+  $('placeholder').hidden = false;
+  $('placeholder-detected').hidden = false;
   for (const id of ['variant', 'profile', 'summary', 'hexdump', 'actions']) $(id).replaceChildren();
   try {
     const bytes = new Uint8Array(await f.arrayBuffer());
@@ -39,8 +41,8 @@ async function handle(f: File) {
     const info = inspect(bytes);
     $('summary').textContent = summarize(info);
     $('hexdump').textContent = info.hexdump;
-    $('result').hidden = false;
-    $('placeholder').hidden = true;
+    for (const id of ['result', 'detected']) $(id).hidden = false;
+    for (const id of ['placeholder', 'placeholder-detected']) $(id).hidden = true;
   } catch (e) {
     $('error').textContent = (e as Error).message;
   }

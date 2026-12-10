@@ -33,17 +33,20 @@
 <h1>Split/Second save converter</h1>
 <p class="lead">Convert, inspect and rename Split/Second saves between the retail, Revised and Reloaded releases. Everything runs in your browser; nothing is uploaded. Part of the <a href="https://splitsecpclive.went.tf/">Split/Second community server</a>.</p>
 <label id="drop"><input id="file" type="file" accept=".sav" hidden>Drop a <code>.sav</code> file here or click to choose</label>
+<div id="placeholder-detected" class="preview-block" aria-label="Example of what is shown">
+  <p>Detected: <strong>retail</strong>; profile: <strong>YourProfileName (in file)</strong></p>
+  <div><button type="button" disabled>Convert to revised</button> <span class="muted">(only the conversions that apply to your save are offered)</span></div>
+  <p><label>New profile name <input type="text" value="YourProfileName" disabled></label> <button type="button" disabled>Rename profile</button></p>
+</div>
+<div id="detected" hidden>
+  <p>Detected: <strong id="variant"></strong>; profile: <strong id="profile"></strong></p>
+  <div id="actions"></div>
+  <form id="rename"><label>New profile name <input id="newname" type="text" maxlength="32" autocomplete="off" spellcheck="false"></label> <button type="submit">Rename profile</button> <span id="renamehint"></span></form>
+</div>
 </section>
-<section id="placeholder" aria-label="Example of what is shown">
-  <div class="card preview">
-    <p class="tag">Preview: this is what you'll see once you pick a save</p>
-    <p>Detected: <strong>retail</strong>; profile: <strong>YourProfileName (in file)</strong></p>
-    <div><button type="button" disabled>Convert to revised</button> <span class="muted">(only the conversions that apply to your save are offered)</span></div>
-    <p><label>New profile name <input type="text" value="YourProfileName" disabled></label> <button type="button" disabled>Rename profile</button></p>
-  </div>
-  <div class="card preview">
-    <h2>Contents</h2>
-    <pre>Variant: retail
+<section id="placeholder" class="card preview" aria-label="Example of what is shown">
+  <h2>Contents</h2>
+  <pre>Variant: retail
 Size: 57543 bytes (34.3% zero)
 Version words: 4.3
 Magic: 0xcdab0df0; trailer deaddcba x3: present
@@ -51,8 +54,12 @@ Text strings (n):
   0x25ee: YourProfileName
   0x...: Controller Config
   ...</pre>
-    <p class="muted">Plus a hex dump of the decrypted save. Nothing leaves your browser.</p>
-  </div>
+  <p class="muted">Plus a hex dump of the decrypted save. Nothing leaves your browser.</p>
+</section>
+<section id="result" class="card" hidden>
+  <h2>Contents</h2>
+  <pre id="summary"></pre>
+  <details><summary>Hex dump of the decrypted save</summary><pre id="hexdump"></pre></details>
 </section>
 <section class="card" id="where">
   <h2>Where is my save file?</h2>
@@ -70,18 +77,6 @@ Text strings (n):
     <pre>~/Documents/Disney Interactive Studios/Split Second/</pre>
   </details>
   <p class="muted">After converting or renaming, put the result in the folder of the game that should load it, under the file name the page gives you.</p>
-</section>
-<section id="result" hidden>
-  <div class="card">
-    <p>Detected: <strong id="variant"></strong>; profile: <strong id="profile"></strong></p>
-    <div id="actions"></div>
-    <form id="rename"><label>New profile name <input id="newname" type="text" maxlength="32" autocomplete="off" spellcheck="false"></label> <button type="submit">Rename profile</button> <span id="renamehint"></span></form>
-  </div>
-  <div class="card">
-    <h2>Contents</h2>
-    <pre id="summary"></pre>
-    <details><summary>Hex dump of the decrypted save</summary><pre id="hexdump"></pre></details>
-  </div>
 </section>
 <p id="error" role="alert"></p>
 </main>
