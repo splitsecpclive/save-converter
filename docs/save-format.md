@@ -1,0 +1,31 @@
+# Split/Second save format (findings so far)
+
+Files: `Documents/Disney Interactive Studios/Split Second/_<hex(profile name)>.sav`
+(Revised on Linux: `~/Documents/Disney Interactive Studios/Split Second/`).
+
+## Common container (plaintext)
+- u32 `0x00030004` (version words), u32 magic `0xCDAB0DF0` at offset 4, a `Controller Config`
+  string inside, and `de ad dc ba` three times at the very end.
+- Padding bytes inside the records hold uninitialised data (only ~34% of the file is zero in
+  both retail and Revised saves), so the same progress can differ byte for byte.
+- No checksum was found (CRC32/Adler/byte sum over several ranges); Revised accepted a converted
+  retail save, which suggests the game doesn't verify one.
+- Size is not fixed: 57 544 bytes (retail sample), 57 638 (fresh Revised), 57 639 after Revised
+  re-saved the imported retail data.
+
+## Variants
+| Variant | On disk | Verified by |
+|---|---|---|
+| Retail (Steam) | container XOR'd: `file[i] ^ (i & 0xff) ^ KEY[i & 15]`, `KEY = e896d4e1bdfc0e374a75831154a254f6` | key found in the Steam `SplitSecond.exe` at 0x149eedc; sample decodes to the container |
+| Revised 1.0.0 (Linux) | the container, **unencrypted** | fresh save written by the game |
+| Reloaded | not documented, no sample | |
+
+`retail ⇄ revised` is therefore just the XOR. **Tested in game:** the retail sample converted to
+Revised format was loaded by Revised 1.0.0 (it started with that profile and rewrote the save with
+the retail data intact: same header, same strings, first 2000 bytes identical to the retail data).
+**Tested in game, other direction:** the Revised-written save (which held the imported retail data), converted to retail format, was loaded by the Steam retail game (Proton): it skipped the profile prompt, started an event and rewrote the file as a valid retail container.
+
+## Unknown
+- Reloaded format and whether it differs from retail by key or layout.
+- Whether the retail key is the same for every profile (only one retail profile seen).
+- Field map (which bytes are progress, unlocks, settings).

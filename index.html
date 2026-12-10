@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split/Second save converter</title></head>
+<body><main>
+<h1>Split/Second save converter</h1>
+<p>Everything runs in your browser; nothing is uploaded.</p>
+<label id="drop"><input id="file" type="file" accept=".sav" hidden>Drop a <code>.sav</code> file here or click to choose</label>
+<section id="result" hidden>
+  <p>Detected: <strong id="variant"></strong>; profile: <strong id="profile"></strong></p>
+  <div id="actions"></div>
+  <h2>Contents (read-only)</h2>
+  <pre id="summary"></pre>
+  <details><summary>Hex dump of the decrypted save</summary><pre id="hexdump"></pre></details>
+</section>
+<p id="error" role="alert"></p>
+</main><script type="module" src="/src/main.ts"></script></body></html>
