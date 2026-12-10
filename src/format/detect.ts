@@ -1,11 +1,13 @@
 import { crypt } from './cipher';
 import { looksLikeContainer } from './retail';
+import { looksReloaded } from './reloaded';
 import type { Variant } from './save';
 
 export function detect(file: Uint8Array): Variant {
   if (looksLikeContainer(file)) return 'revised';
   if (looksLikeContainer(crypt(file))) return 'retail';
-  throw new Error('Unrecognised save: neither a retail nor a Revised save (Reloaded saves are not supported yet).');
+  if (looksReloaded(file)) return 'reloaded';
+  throw new Error('Unrecognised save: not a retail, Revised or Reloaded save.');
 }
 
 /** Profile name from the filename `_<hex(name)>.sav`, or null. */

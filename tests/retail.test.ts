@@ -32,8 +32,13 @@ describe('policy', () => {
   it('never offers reloaded as a target', () => {
     for (const v of ['retail', 'revised', 'reloaded'] as const) expect(actionsFor(v)).not.toContain('reloaded');
   });
-  it('has no reloaded encoder module', () => {
-    expect(fs.existsSync(new URL('../src/format/reloaded.ts', import.meta.url))).toBe(false);
+  it('reloaded module is decode-only', async () => {
+    const mod = await import('../src/format/reloaded');
+    expect(Object.keys(mod).sort()).toEqual(['decode', 'looksReloaded']);
+  });
+  it('convert refuses every reloaded target', () => {
+    const raw = new Uint8Array(readFileSync(new URL('../research/samples/retail_WentTheFox.sav', import.meta.url)));
+    expect(() => convert(raw, 'reloaded')).toThrow();
   });
 });
 
@@ -69,5 +74,30 @@ describe.skipIf(!have || !existsSync(revisedSample))('retail ⇄ revised', () =>
   });
   it('refuses a conversion to the same variant', () => {
     expect(() => convert(revisedRaw(), 'revised')).toThrow();
+  });
+});
+
+import * as require_reloaded from '../src/format/reloaded';
+const ext = (n: string) => new URL(`../research/samples/ext_${n}`, import.meta.url);
+const haveExt = existsSync(ext('_57656e74546865466f78.sav'));
+describe.skipIf(!haveExt)('reloaded sample and other profiles', () => {
+  const load = (n: string) => new Uint8Array(readFileSync(ext(n)));
+  it('detects the Reloaded save and repairs it to retail', () => {
+    const raw = load('_57656e74546865466f78.sav');
+    expect(detect(raw)).toBe('reloaded');
+    expect(actionsFor('reloaded')).toEqual(['retail']);
+    const fixed = convert(raw, 'retail');
+    expect(detect(fixed)).toBe('retail');
+    expect(fixed.length).toBe(raw.length);
+    // same plaintext, only the key differs
+    const { decode } = require_reloaded;
+    expect(convert(fixed, 'revised')).toEqual(decode(raw).payload);
+  });
+  it('a retail save from every other profile is detected as retail and round-trips', () => {
+    for (const n of ['_444a44617669643938.sav', 'old__414d5854657374.sav', 'old__444a44617669643938.sav']) {
+      const raw = load(n);
+      expect(detect(raw)).toBe('retail');
+      expect(convert(convert(raw, 'revised'), 'retail')).toEqual(raw);
+    }
   });
 });

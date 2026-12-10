@@ -1,3 +1,4 @@
+import * as reloaded from './format/reloaded';
 import { crypt } from './format/cipher';
 import { detect } from './format/detect';
 import type { Variant } from './format/save';
@@ -16,7 +17,7 @@ export interface Inspection {
 /** Read-only view of a save. Returns plain data; there is no way to write anything back. */
 export function inspect(file: Uint8Array, minString = 6): Inspection {
   const variant = detect(file);
-  const p = variant === 'retail' ? crypt(file) : file;
+  const p = variant === 'retail' ? crypt(file) : variant === 'reloaded' ? reloaded.decode(file).payload : file;
   const v = new DataView(p.buffer);
   const strings: Inspection['strings'] = [];
   let start = -1;

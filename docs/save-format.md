@@ -25,14 +25,16 @@ the files; the 32-character limit is the converter's own, not the game's. **Not 
 |---|---|---|
 | Retail (Steam) | container XOR'd: `file[i] ^ (i & 0xff) ^ KEY[i & 15]`, `KEY = e896d4e1bdfc0e374a75831154a254f6` | key found in the Steam `SplitSecond.exe` at 0x149eedc; sample decodes to the container |
 | Revised 1.0.0 (Linux) | the container, **unencrypted** | fresh save written by the game |
-| Reloaded | not documented, no sample | |
+| Reloaded | the same container, XOR'd with a different key: `2a91244c` repeated 4 times (`file[i] ^ (i & 0xff) ^ KEY[i & 15]`) | one save made by the Reloaded build: decrypts to the container (header + 3x deaddcba) and fits all 256 keystream positions |
 
 `retail ⇄ revised` is therefore just the XOR. **Tested in game:** the retail sample converted to
 Revised format was loaded by Revised 1.0.0 (it started with that profile and rewrote the save with
 the retail data intact: same header, same strings, first 2000 bytes identical to the retail data).
 **Tested in game, other direction:** the Revised-written save (which held the imported retail data), converted to retail format, was loaded by the Steam retail game (Proton): it skipped the profile prompt, started an event and rewrote the file as a valid retail container.
 
+**Reloaded repair, tested in game:** the Reloaded save, re-encrypted with the retail key, loaded in the Steam retail game (Proton) into the career (Episode 1) without a prompt. That Reloaded profile was fresh (0 credits), so this shows the game accepts the file, not that progress carried over.
+
 ## Unknown
 - Reloaded format and whether it differs from retail by key or layout.
-- Whether the retail key is the same for every profile (only one retail profile seen).
+- Whether the retail key is the same for every profile (retail saves from four profile names decode with the one key: WentTheFox, DJDavid98 (two saves, 2023 and 2025) and AMXTest).
 - Field map (which bytes are progress, unlocks, settings).
