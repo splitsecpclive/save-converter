@@ -13,6 +13,13 @@ Files: `Documents/Disney Interactive Studios/Split Second/_<hex(profile name)>.s
 - Size is not fixed: 57 544 bytes (retail sample), 57 638 (fresh Revised), 57 639 after Revised
   re-saved the imported retail data.
 
+## Profile name
+Stored once in the payload as `20 e5 a1 <u16 LE length> <ASCII name>` (offset 9710 in the three
+samples). It must match the filename `_<hex(name)>.sav`. The record is followed directly by the
+next one and no offset table was found, so the length can change; the converter renames by
+rewriting this field only (see `src/format/profile.ts`). Names of 7-10 characters are verified in
+the files; the 32-character limit is the converter's own, not the game's. **Not yet tested in game.**
+
 ## Variants
 | Variant | On disk | Verified by |
 |---|---|---|

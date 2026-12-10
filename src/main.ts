@@ -2,7 +2,10 @@ import './style.css';
 import { detect, profileFromFilename } from './format/detect';
 import { actionsFor, convert } from './convert';
 import { inspect, summarize } from './inspect';
+import { filenameForProfile } from './format/detect';
+import { readProfileName, renameProfile, validateProfileName } from './format/profile';
 
+let current: Uint8Array | null = null;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 async function handle(f: File) {
@@ -13,7 +16,10 @@ async function handle(f: File) {
     const bytes = new Uint8Array(await f.arrayBuffer());
     const v = detect(bytes);
     $('variant').textContent = v;
-    $('profile').textContent = profileFromFilename(f.name) ?? 'unknown (filename not in _<hex>.sav form)';
+    current = bytes;
+    const inside = readProfileName(bytes);
+    $<HTMLInputElement>('newname').value = inside;
+    $('profile').textContent = `${inside} (in file)` + (profileFromFilename(f.name) === inside ? '' : `; filename says ${profileFromFilename(f.name) ?? 'nothing usable'}`);
     const box = $('actions');
     box.replaceChildren();
     const acts = actionsFor(v);
@@ -38,6 +44,19 @@ async function handle(f: File) {
     $('error').textContent = (e as Error).message;
   }
 }
+
+$<HTMLFormElement>('rename').onsubmit = (e) => {
+  e.preventDefault();
+  const name = $<HTMLInputElement>('newname').value;
+  const bad = validateProfileName(name);
+  $('renamehint').textContent = bad ?? '';
+  if (bad || !current) return;
+  const out = renameProfile(current, name);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out as BlobPart]));
+  a.download = filenameForProfile(name);
+  a.click();
+};
 
 const input = $<HTMLInputElement>('file');
 input.onchange = () => input.files?.[0] && handle(input.files[0]);

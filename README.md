@@ -2,7 +2,8 @@
 
 A static web page that runs entirely in your browser (nothing is uploaded) and:
 
-- **inspects** a Split/Second save read-only: variant, profile name, size, header, text strings and a hex dump of the decrypted data. There is no way to edit a save in the page;
+- **inspects** a Split/Second save read-only: variant, profile name, size, header, text strings and a hex dump of the decrypted data. The only edit the page offers is renaming the profile;
+- **renames** the profile stored in a save (same format out as in) and downloads it under the matching `_<hex>.sav` filename, so a save from one profile can be loaded as another;
 - **converts** saves between the retail (Steam) game and Split/Second: Revised, in both directions.
 
 Revised is a full recompilation of the game, so it does not load retail saves and the other way round. The saves hold the same data; the only difference found so far is that retail XORs the file with a fixed key and Revised stores it unencrypted. See [`docs/save-format.md`](docs/save-format.md).
