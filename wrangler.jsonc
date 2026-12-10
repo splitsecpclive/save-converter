@@ -1,0 +1,7 @@
+{
+  // Static site: Workers Builds runs `pnpm run build`, then `wrangler deploy` uploads dist/.
+  // Committed so Wrangler does not auto-configure the project (and install packages) at deploy time.
+  "name": "splitsecond-save-converter",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
