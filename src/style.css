@@ -11,9 +11,9 @@ a{color:#f8f9fa}a:hover{color:var(--orange-text)}
 main{max-width:44rem;margin:2rem auto;padding:0 1rem}
 h1{font-weight:600;margin:0 0 .5rem}h2{font-size:1.25rem;margin:0 0 .5rem}
 .lead{color:rgba(222,226,230,.8)}
-.card,#drop{background:rgba(33,37,41,.62);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.12);border-radius:.5rem}
+.card{background:rgba(33,37,41,.62);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(255,255,255,.12);border-radius:.5rem}
 .card{padding:1rem;margin:1rem 0}
-#drop{display:block;border:2px dashed rgba(255,255,255,.3);padding:2rem;text-align:center;cursor:pointer;margin:1rem 0}
+#drop{display:block;border:2px dashed rgba(255,255,255,.3);padding:2rem;text-align:center;cursor:pointer;margin:1rem 0 0}
 #drop:hover,#drop.over{border-color:var(--orange-hi)}
 button{font:inherit;padding:.4rem 1rem;margin:.25rem .25rem .25rem 0;color:#fff;background:var(--orange);border:1px solid var(--orange);border-radius:.375rem;cursor:pointer}
 button:hover{background:var(--orange-hi);border-color:var(--orange-hi)}
@@ -37,3 +37,5 @@ details{margin:.5rem 0}
 .small{font-size:.875em}
 .credit{display:inline-flex;align-items:center;gap:.25rem;vertical-align:middle}
 .credit img{border-radius:50%}
+#drop{background:rgba(0,0,0,.25);border-radius:.5rem}
+.intro h1{margin-top:0}.intro .lead{margin-top:0}
