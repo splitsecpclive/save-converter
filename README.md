@@ -1,4 +1,4 @@
-# Split/Second save converter
+# Split/Second Save Converter
 
 A static web page that runs entirely in your browser (nothing is uploaded) and:
 
