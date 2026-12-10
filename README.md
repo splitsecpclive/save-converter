@@ -30,10 +30,10 @@ Back up your saves before replacing one.
 ## Develop
 
 ```sh
-npm install
-npm test        # vitest; tests that need saves read them from research/samples/ (gitignored) and skip if absent
-npm run build   # tsc + vite build; dist/ is relative-path, host it anywhere
-npm run dev
+pnpm install
+pnpm test        # vitest; tests that need saves read them from research/samples/ (gitignored) and skip if absent
+pnpm run build   # tsc + vite build; dist/ is relative-path, host it anywhere
+pnpm run dev
 ```
 
 - `src/format/`: `cipher.ts` (the XOR), `retail.ts`, `revised.ts`, `reloaded.ts` (decode-only), `detect.ts`
