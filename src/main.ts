@@ -1,25 +1,36 @@
 import './style.css';
-import { detect, profileFromFilename } from './format/detect';
+import { detect, filenameForProfile, profileFromFilename } from './format/detect';
+import { decodeSave } from './format/payload';
+import { parseSave, type ParsedSave } from './format/model';
+import { renderSave } from './render';
+import { inspect } from './inspect';
 import { actionsFor, convert } from './convert';
-import { inspect, summarize } from './inspect';
-import { filenameForProfile } from './format/detect';
 import { readProfileName, renameProfile, validateProfileName } from './format/profile';
 
 let current: Uint8Array | null = null;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+function advancedSummary(parsed: ParsedSave): string {
+  const percent = (parsed.coverage * 100).toFixed(1);
+  return `${parsed.container.nodes} sections located (${percent}% of the file), `
+    + `${parsed.rawBytes.toLocaleString('en-US')} bytes kept verbatim where the meaning is not known yet.`;
+}
 
 async function handle(f: File) {
   $('error').textContent = '';
   for (const id of ['result', 'detected']) $(id).hidden = true;
   $('placeholder').hidden = false;
   $('placeholder-detected').hidden = false;
-  for (const id of ['variant', 'profile', 'summary', 'hexdump', 'actions']) $(id).replaceChildren();
+  for (const id of ['variant', 'profile', 'actions', 'cards', 'advsummary', 'strings', 'hexdump']) {
+    $(id).replaceChildren();
+  }
   try {
     const bytes = new Uint8Array(await f.arrayBuffer());
-    const v = detect(bytes);
+    const decoded = decodeSave(bytes);
+    const v = decoded.variant;
     $('variant').textContent = v;
     current = bytes;
-    const inside = readProfileName(bytes);
+    const inside = readProfileName(decoded.payload);
     $<HTMLInputElement>('newname').value = inside;
     $('profile').textContent = `${inside} (in file)` + (profileFromFilename(f.name) === inside ? '' : `; filename says ${profileFromFilename(f.name) ?? 'nothing usable'}`);
     const box = $('actions');
@@ -38,9 +49,18 @@ async function handle(f: File) {
       };
       box.append(b);
     }
-    const info = inspect(bytes);
-    $('summary').textContent = summarize(info);
+
+    const parsed = parseSave(decoded.payload);
+    renderSave($('cards'), parsed);
+
+    const info = inspect(bytes, 6, parsed.sensitive);
+    $('advsummary').textContent = advancedSummary(parsed)
+      + ` Save version words ${info.versionWords.join('.')}; ${info.strings.length} readable strings.`;
+    $('strings').textContent = info.strings.length
+      ? info.strings.map((s) => `0x${s.offset.toString(16).padStart(6, '0')}  ${s.text}`).join('\n')
+      : 'No readable strings found.';
     $('hexdump').textContent = info.hexdump;
+
     for (const id of ['result', 'detected']) $(id).hidden = false;
     for (const id of ['placeholder', 'placeholder-detected']) $(id).hidden = true;
   } catch (e) {

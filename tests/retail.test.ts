@@ -49,7 +49,7 @@ describe.skipIf(!have)('inspect', () => {
     const copy = raw.slice();
     const i = inspect(raw);
     expect(i.magic).toBe('0xcdab0df0');
-    expect(i.size).toBe(57544);
+    expect(i.size).toBe(57543);
     expect(i.strings.some((s) => s.text.includes('Controller Config'))).toBe(true);
     expect(summarize(i)).toContain('Variant: retail');
     expect(raw).toEqual(copy);

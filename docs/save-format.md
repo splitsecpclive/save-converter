@@ -34,7 +34,32 @@ the retail data intact: same header, same strings, first 2000 bytes identical to
 
 **Reloaded repair, tested in game:** the Reloaded save, re-encrypted with the retail key, loaded in the Steam retail game (Proton) into the career (Episode 1) without a prompt. That Reloaded profile was fresh (0 credits), so this shows the game accepts the file, not that progress carried over.
 
+## Container grammar (decoded)
+
+The payload is an `Oats::cSerialiseBIN` stream:
+
+```
+node  := u32 0xCDAB0DF0, u32 key, item*, u32 0xBADCADDE
+item  := node | u32 key, value
+value := bool (u8) | int/float (u32) | double (u64) | string (u16 len + bytes)
+```
+
+- `key` is `crc32(name) ^ 0xFFFFFFFF` (reflected CRC-32, init `0xFFFFFFFF`,
+  no final xor). The game builds the table even when a save contains no text,
+  so the same names recur in every profile.
+- The five samples nest identically (232 sections, every open paired with a
+  close), but the value widths are not tagged: the parser has to know what
+  type a name has. `scripts/extract_names.py` derives the hash → name table
+  from the strings of the user's own `SplitSecond.exe`; `docs/save-fields.md`
+  lists the decoded fields and which meanings are confirmed.
+- Scalars are solved by backtracking over a valid-name key set. Anything that
+  does not fit is kept as a raw region instead of failing, so a save from a
+  newer build still decodes as far as possible. `src/format/container.ts` is
+  the implementation.
+
 ## Unknown
-- Reloaded format and whether it differs from retail by key or layout.
 - Whether the retail key is the same for every profile (retail saves from four profile names decode with the one key: WentTheFox, DJDavid98 (two saves, 2023 and 2025) and AMXTest).
-- Field map (which bytes are progress, unlocks, settings).
+- The `championshipTable`, `TrackRecords`, `QuickRace` and decal bitmaps: located and preserved, contents not decoded.
+- Names of the individual controller actions (only numeric ids are stored).
+- Some car-name hashes have no printable name in the executable.
+

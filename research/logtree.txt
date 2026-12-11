@@ -1,0 +1,2310 @@
+saves at [1, 1228] rows 2321
+--- save 1 records 1227
+<progFlags>
+  ESPF_UNLOCKED_QUICK_PLAY_TRACK [bool] = 0
+  ESPF_UNLOCKED_QUICK_PLAY_GAME_MODE [bool] = 0
+</>
+<newQuickPlayTracks>
+  airport_test_03A [bool] = 0
+  docksA [bool] = 0
+  docksB [bool] = 0
+  docksC [bool] = 0
+  docksD [bool] = 0
+  DowntownA [bool] = 0
+  DowntownB [bool] = 0
+  DowntownC [bool] = 0
+  end_sequenceA [bool] = 0
+  GraveyardA [bool] = 0
+  GraveyardB [bool] = 0
+  nem_downtownA [bool] = 0
+  nem_graveyardA [bool] = 0
+  nem_graveyardB [bool] = 0
+  nem_stormA [bool] = 0
+  nem_trainingA [bool] = 0
+  nem_warehouseA [bool] = 0
+  PowerplantA [bool] = 0
+  PowerplantB [bool] = 0
+</>
+<newQuickPlayGameModes>
+  AISkillTests [bool] = 0
+  CarCapture1 [bool] = 0
+  CarCapture2 [bool] = 0
+  CarCapture3 [bool] = 0
+  CarCapture4 [bool] = 0
+  ChampRace [bool] = 0
+  Demolition [bool] = 0
+  Development [bool] = 0
+  Elimination [bool] = 0
+  EndSequence [bool] = 0
+  FinalChampRace [bool] = 0
+  HelicopterRevenge [bool] = 0
+  HelicopterSurvival [bool] = 0
+  LearningAll [bool] = 0
+  LearningDrift [bool] = 0
+  LearningHazzards [bool] = 0
+  LearningJustRecord [bool] = 0
+  Nemesis [bool] = 0
+  NemesisMulti [bool] = 0
+  NemesisSplitScreen [bool] = 0
+  QuickRace [bool] = 0
+  TimeTrial [bool] = 0
+  TimeTrialNoPowerplays [bool] = 0
+  Tutorial [bool] = 0
+  UnlockVid [bool] = 0
+</>
+<playedGameModesStr>
+  <0PLAYER>
+    aiskilltests [bool] = 0
+    carcapture1 [bool] = 0
+    carcapture2 [bool] = 0
+    carcapture3 [bool] = 0
+    carcapture4 [bool] = 0
+    champrace [bool] = 0
+    demolition [bool] = 0
+    development [bool] = 0
+    elimination [bool] = 0
+    endsequence [bool] = 0
+    finalchamprace [bool] = 0
+    helicopterrevenge [bool] = 0
+    helicoptersurvival [bool] = 0
+    learningall [bool] = 0
+    learningdrift [bool] = 0
+    learninghazzards [bool] = 0
+    learningjustrecord [bool] = 0
+    nemesis [bool] = 0
+    nemesismulti [bool] = 0
+    nemesissplitscreen [bool] = 0
+    quickrace [bool] = 1
+    timetrial [bool] = 0
+    timetrialnopowerplays [bool] = 0
+    tutorial [bool] = 0
+    unlockvid [bool] = 0
+  </>
+  <1PLAYER>
+    aiskilltests [bool] = 0
+    carcapture1 [bool] = 0
+    carcapture2 [bool] = 0
+    carcapture3 [bool] = 0
+    carcapture4 [bool] = 0
+    champrace [bool] = 0
+    demolition [bool] = 0
+    development [bool] = 0
+    elimination [bool] = 0
+    endsequence [bool] = 0
+    finalchamprace [bool] = 0
+    helicopterrevenge [bool] = 0
+    helicoptersurvival [bool] = 0
+    learningall [bool] = 0
+    learningdrift [bool] = 0
+    learninghazzards [bool] = 0
+    learningjustrecord [bool] = 0
+    nemesis [bool] = 0
+    nemesismulti [bool] = 0
+    nemesissplitscreen [bool] = 0
+    quickrace [bool] = 0
+    timetrial [bool] = 0
+    timetrialnopowerplays [bool] = 0
+    tutorial [bool] = 0
+    unlockvid [bool] = 0
+  </>
+</>
+<Episode0>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = 0
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode1>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode2>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode3>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode4>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode5>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode6>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode7>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode8>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode9>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode10>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode11>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<championship>
+  <championshipTable>
+    <player0>
+    </>
+    <player1>
+    </>
+    <player2>
+    </>
+    <player3>
+    </>
+    <player4>
+    </>
+    <player5>
+    </>
+    <player6>
+    </>
+    <player7>
+    </>
+  </>
+  <leaderboard>
+    <index0>
+      playerIndex [int] = 0
+      championshipPoints [int] = 0
+    </>
+    <index1>
+      playerIndex [int] = 1
+      championshipPoints [int] = 0
+    </>
+    <index2>
+      playerIndex [int] = 2
+      championshipPoints [int] = 0
+    </>
+    <index3>
+      playerIndex [int] = 3
+      championshipPoints [int] = 0
+    </>
+    <index4>
+      playerIndex [int] = 4
+      championshipPoints [int] = 0
+    </>
+    <index5>
+      playerIndex [int] = 5
+      championshipPoints [int] = 0
+    </>
+    <index6>
+      playerIndex [int] = 6
+      championshipPoints [int] = 0
+    </>
+    <index7>
+      playerIndex [int] = 7
+      championshipPoints [int] = 0
+    </>
+  </>
+  <oldLeaderboard>
+    <index0>
+      playerIndex [int] = 0
+      championshipPoints [int] = 0
+    </>
+    <index1>
+      playerIndex [int] = 1
+      championshipPoints [int] = 0
+    </>
+    <index2>
+      playerIndex [int] = 2
+      championshipPoints [int] = 0
+    </>
+    <index3>
+      playerIndex [int] = 3
+      championshipPoints [int] = 0
+    </>
+    <index4>
+      playerIndex [int] = 4
+      championshipPoints [int] = 0
+    </>
+    <index5>
+      playerIndex [int] = 5
+      championshipPoints [int] = 0
+    </>
+    <index6>
+      playerIndex [int] = 6
+      championshipPoints [int] = 0
+    </>
+    <index7>
+      playerIndex [int] = 7
+      championshipPoints [int] = 0
+    </>
+  </>
+</>
+</>
+<Unlockables>
+  Version [float] = 1.0099999904632568
+  <DLC>
+    Unlock00 [bool] = 0
+    Unlock01 [bool] = 0
+    Unlock02 [bool] = 0
+    Unlock03 [bool] = 0
+    Unlock04 [bool] = 0
+    Unlock05 [bool] = 0
+    Unlock06 [bool] = 0
+    Unlock07 [bool] = 0
+    Unlock08 [bool] = 0
+    Unlock09 [bool] = 0
+    Unlock10 [bool] = 0
+    Unlock11 [bool] = 0
+    Unlock12 [bool] = 0
+    Unlock13 [bool] = 0
+    Unlock14 [bool] = 0
+    Unlock15 [bool] = 0
+  </>
+</>
+<Garage>
+  Version [float] = 1.2000000476837158
+  <Musclecar_01>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_02>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_03>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_04>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_05>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_06>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_07>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_08>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_09>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_10>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_11>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_12>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_13>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_14>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_15>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_16>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_Drone>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_01>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_02>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_03>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_04>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_05>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_06>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_07>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_08>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_09>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_10>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_11>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_12>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_13>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_14>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_15>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_16>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_01>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_02>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_03>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_04>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_05>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_06>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_07>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_08>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_Demolition>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_01>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_02>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_03>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_04>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_05>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_06>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_07>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_08>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_09>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_10>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_11>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_12>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_13>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_14>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_15>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_16>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_17>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_18>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_19>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_20>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_01>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_02>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_03>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_04>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_05>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_06>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_07>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_08>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_09>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_10>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_11>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_12>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_13>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_14>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_15>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_16>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_17>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_18>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_19>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_20>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_Ghost>
+    PaletteIndex [int] = 0
+  </>
+  <NemesisTruck01>
+    PaletteIndex [int] = 0
+  </>
+  FavouriteVehicle0 [int] = -2118832087
+  FavouriteVehicle1 [int] = 0
+  FavouriteVehicle2 [int] = 0
+</>
+<Online>
+  Version [float] = 1.0099999904632568
+  RaceForm [int] = 99
+  RaceFormGuide [int] = 1
+  RaceStartedMarker [bool] = 0
+  NumDisconnects [int] = 0
+  <RVData>
+  </>
+</>
+<TrackRecords>
+  Version [float] = 1.0800000429153442
+  LH0 [int] = 1545159965
+</>
+<Decals>
+  HasPureSave [bool] = 0
+</>
+<Controls>
+  Version [float] = 1.0099999904632568
+  <DecalAnchoviesPC>
+  </>
+  <Controls>
+    ControlsVersionNumber [float] = 1
+    MaxElements [int] = 32
+    Elements [int] = 32
+    Size [int] = 45184
+  </>
+</>
+</>
+<Root>
+  FileVersion [float] = 1.0099999904632568
+  <Settings>
+    Version [float] = 1.0099999904632568
+    ScreenWidth [int] = 2560
+    ScreenHeight [int] = 1440
+    VSync [bool] = 1
+  </>
+</>
+<Root>
+  FileVersion [float] = 1
+  <Settings>
+    Version [float] = 1
+    <Settings>
+      AudioVolume [float] = 0.75
+      MusicVolume [float] = 0.75
+      Brightness [float] = 0.5
+      Control Variation [string] = None
+      Control Variation [string] = Controller Config A
+      VibrationEnabled [bool] = 1
+      SplitScreenVertically [bool] = 1
+      OptionVersionNumber [int] = 1
+      Difficulty [int] = 1
+      GfxQuality [int] = 2
+    </>
+  </>
+  <QuickRace>
+    Version [float] = 1.7000000476837158
+    reminder0 [int] = -21
+    reminder1 [int] = -1
+    reminder2 [int] = -22
+    reminder3 [int] = -38
+    reminder4 [int] = 2
+    reminder5 [int] = 2
+    reminder6 [int] = 0
+    reminder7 [int] = 10000000
+    reminder8 [int] = 10000000
+    reminder9 [int] = 1
+    reminder10 [int] = 1
+    reminder11 [int] = 1
+    reminder12 [int] = 1
+    reminder13 [int] = 10000000
+    reminder14 [int] = 3
+  </>
+  <GameProgression>
+    Version [float] = 2.200000047683716
+    <Total>
+      PowerplaysTriggered [int] = 38
+      Crashes [int] = 9
+      RouteChangersTriggered [int] = 18
+      DistanceDriven [int] = 103728
+      NearMisses [int] = 23
+      AirTime [int] = 23760
+      RivalsWrecked [int] = 48
+      TotalDrift [int] = 18143
+      BestDrift [int] = 1981
+      TrucksPassed [int] = 0
+      SuddenDeathTime [int] = 0
+      TruckCombo [int] = 0
+      ChopperWavesPassed [int] = 0
+      ChopperPerfectWaves [int] = 0
+      AirStrikeCombo [int] = 0
+      MissilesReturned [int] = 0
+      EliminationSurvived [int] = 0
+      PlayTimeRace [int] = 2241
+      PlayTimeElimination [int] = 0
+      PlayTimeSurvival [int] = 0
+      PlayTimeAirStrike [int] = 0
+      PlayTimeAirRevenge [int] = 0
+      PlayTimeTimeTrial [int] = 0
+      PlayTimeTotal [int] = 2241
+      TimeSpentWatchingYourselfGetWrecked [int] = 24958
+    </>
+    <Best>
+      PowerplaysTriggered [int] = 7
+      Crashes [int] = 3
+      RouteChangersTriggered [int] = 3
+      DistanceDriven [int] = 12966
+      NearMisses [int] = 7
+      AirTime [int] = 4587
+      RivalsWrecked [int] = 9
+      TotalDrift [int] = 2851
+      BestDrift [int] = 294
+      TrucksPassed [int] = 0
+      SuddenDeathTime [int] = 0
+      TruckCombo [int] = 0
+      ChopperWavesPassed [int] = 0
+      ChopperPerfectWaves [int] = 0
+      AirStrikeCombo [int] = 0
+      MissilesReturned [int] = 0
+      EliminationSurvived [int] = 0
+      PlayTimeRace [int] = 532
+      PlayTimeElimination [int] = 0
+      PlayTimeSurvival [int] = 0
+      PlayTimeAirStrike [int] = 0
+      PlayTimeAirRevenge [int] = 0
+      PlayTimeTimeTrial [int] = 0
+      PlayTimeTotal [int] = 532
+      TimeSpentWatchingYourselfGetWrecked [int] = 8510
+    </>
+    ShownSeasonModeTutorialVideo [bool] = 0
+    ShownHelicopterRevengeTutorialVideo [bool] = 1
+    ShownHelicopterSurvivalTutorialVideo [bool] = 1
+    ShownDemolitionTutorialVideo [bool] = 1
+    ShownEliminationTutorialVideo [bool] = 1
+    ShownNemesisTutorialVide [bool] = 1
+    ShownTimeTrialTutorialVideo [bool] = 1
+    HasPlayedTutorial [bool] = 1
+    NumTakedownsTrigged [int] = 0
+    HudSlowMoFlags [int] = 65533
+  </>
+  <SeasonMode>
+    Version [float] = 1.0399999618530273
+    CurrentEpisode [int] = 0
+    RaceDCB [float] = 0
+    ChopperDCB [float] = 0
+    NemesisDCB [float] = 0
+    TimeTrialDCB [float] = 0
+    mLastEventsFinishingPositions[0] [int] = 0
+    mLastEventsFinishingPositions[1] [int] = 0
+    mLastEventsFinishingPositions[2] [int] = 0
+    mLastEventsFinishingPositions[3] [int] = 0
+    mLastEventsFinishingPositions[4] [int] = 7
+--- save 2 records 1093
+<progFlags>
+  ESPF_UNLOCKED_QUICK_PLAY_TRACK [bool] = 0
+  ESPF_UNLOCKED_QUICK_PLAY_GAME_MODE [bool] = 0
+</>
+<newQuickPlayTracks>
+  airport_test_03A [bool] = 0
+  docksA [bool] = 0
+  docksB [bool] = 0
+  docksC [bool] = 0
+  docksD [bool] = 0
+  DowntownA [bool] = 0
+  DowntownB [bool] = 0
+  DowntownC [bool] = 0
+  end_sequenceA [bool] = 0
+  GraveyardA [bool] = 0
+  GraveyardB [bool] = 0
+  nem_downtownA [bool] = 0
+  nem_graveyardA [bool] = 0
+  nem_graveyardB [bool] = 0
+  nem_stormA [bool] = 0
+  nem_trainingA [bool] = 0
+  nem_warehouseA [bool] = 0
+  PowerplantA [bool] = 0
+  PowerplantB [bool] = 0
+</>
+<newQuickPlayGameModes>
+  AISkillTests [bool] = 0
+  CarCapture1 [bool] = 0
+  CarCapture2 [bool] = 0
+  CarCapture3 [bool] = 0
+  CarCapture4 [bool] = 0
+  ChampRace [bool] = 0
+  Demolition [bool] = 0
+  Development [bool] = 0
+  Elimination [bool] = 0
+  EndSequence [bool] = 0
+  FinalChampRace [bool] = 0
+  HelicopterRevenge [bool] = 0
+  HelicopterSurvival [bool] = 0
+  LearningAll [bool] = 0
+  LearningDrift [bool] = 0
+  LearningHazzards [bool] = 0
+  LearningJustRecord [bool] = 0
+  Nemesis [bool] = 0
+  NemesisMulti [bool] = 0
+  NemesisSplitScreen [bool] = 0
+  QuickRace [bool] = 0
+  TimeTrial [bool] = 0
+  TimeTrialNoPowerplays [bool] = 0
+  Tutorial [bool] = 0
+  UnlockVid [bool] = 0
+</>
+<playedGameModesStr>
+  <0PLAYER>
+    aiskilltests [bool] = 0
+    carcapture1 [bool] = 0
+    carcapture2 [bool] = 0
+    carcapture3 [bool] = 0
+    carcapture4 [bool] = 0
+    champrace [bool] = 0
+    demolition [bool] = 0
+    development [bool] = 0
+    elimination [bool] = 0
+    endsequence [bool] = 0
+    finalchamprace [bool] = 0
+    helicopterrevenge [bool] = 0
+    helicoptersurvival [bool] = 0
+    learningall [bool] = 0
+    learningdrift [bool] = 0
+    learninghazzards [bool] = 0
+    learningjustrecord [bool] = 0
+    nemesis [bool] = 0
+    nemesismulti [bool] = 0
+    nemesissplitscreen [bool] = 0
+    quickrace [bool] = 1
+    timetrial [bool] = 0
+    timetrialnopowerplays [bool] = 0
+    tutorial [bool] = 0
+    unlockvid [bool] = 0
+  </>
+  <1PLAYER>
+    aiskilltests [bool] = 0
+    carcapture1 [bool] = 0
+    carcapture2 [bool] = 0
+    carcapture3 [bool] = 0
+    carcapture4 [bool] = 0
+    champrace [bool] = 0
+    demolition [bool] = 0
+    development [bool] = 0
+    elimination [bool] = 0
+    endsequence [bool] = 0
+    finalchamprace [bool] = 0
+    helicopterrevenge [bool] = 0
+    helicoptersurvival [bool] = 0
+    learningall [bool] = 0
+    learningdrift [bool] = 0
+    learninghazzards [bool] = 0
+    learningjustrecord [bool] = 0
+    nemesis [bool] = 0
+    nemesismulti [bool] = 0
+    nemesissplitscreen [bool] = 0
+    quickrace [bool] = 0
+    timetrial [bool] = 0
+    timetrialnopowerplays [bool] = 0
+    tutorial [bool] = 0
+    unlockvid [bool] = 0
+  </>
+</>
+<Episode0>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = 0
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode1>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode2>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode3>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode4>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode5>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode6>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode7>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode8>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode9>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode10>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<Episode11>
+  <Event0>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event1>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event2>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event3>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 1
+  </>
+  <Event4>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Event5>
+    Position [int] = -1
+    Score [int] = -1
+    Time [float] = -1
+    ShownUnlockedAnim [bool] = 0
+  </>
+  <Episode>
+    PowerplaysTriggered [int] = 0
+    Crashes [int] = 0
+    RouteChangersTriggered [int] = 0
+    DistanceDriven [int] = 0
+    NearMisses [int] = 0
+    AirTime [int] = 0
+    RivalsWrecked [int] = 0
+  </>
+  PlayOrder [int] = -1
+  PlayedComingUpMovie [bool] = 0
+</>
+<championship>
+  <championshipTable>
+    <player0>
+    </>
+    <player1>
+    </>
+    <player2>
+    </>
+    <player3>
+    </>
+    <player4>
+    </>
+    <player5>
+    </>
+    <player6>
+    </>
+    <player7>
+    </>
+  </>
+  <leaderboard>
+    <index0>
+      playerIndex [int] = 0
+      championshipPoints [int] = 0
+    </>
+    <index1>
+      playerIndex [int] = 1
+      championshipPoints [int] = 0
+    </>
+    <index2>
+      playerIndex [int] = 2
+      championshipPoints [int] = 0
+    </>
+    <index3>
+      playerIndex [int] = 3
+      championshipPoints [int] = 0
+    </>
+    <index4>
+      playerIndex [int] = 4
+      championshipPoints [int] = 0
+    </>
+    <index5>
+      playerIndex [int] = 5
+      championshipPoints [int] = 0
+    </>
+    <index6>
+      playerIndex [int] = 6
+      championshipPoints [int] = 0
+    </>
+    <index7>
+      playerIndex [int] = 7
+      championshipPoints [int] = 0
+    </>
+  </>
+  <oldLeaderboard>
+    <index0>
+      playerIndex [int] = 0
+      championshipPoints [int] = 0
+    </>
+    <index1>
+      playerIndex [int] = 1
+      championshipPoints [int] = 0
+    </>
+    <index2>
+      playerIndex [int] = 2
+      championshipPoints [int] = 0
+    </>
+    <index3>
+      playerIndex [int] = 3
+      championshipPoints [int] = 0
+    </>
+    <index4>
+      playerIndex [int] = 4
+      championshipPoints [int] = 0
+    </>
+    <index5>
+      playerIndex [int] = 5
+      championshipPoints [int] = 0
+    </>
+    <index6>
+      playerIndex [int] = 6
+      championshipPoints [int] = 0
+    </>
+    <index7>
+      playerIndex [int] = 7
+      championshipPoints [int] = 0
+    </>
+  </>
+</>
+</>
+<Unlockables>
+  Version [float] = 1.0099999904632568
+  <DLC>
+    Unlock00 [bool] = 0
+    Unlock01 [bool] = 0
+    Unlock02 [bool] = 0
+    Unlock03 [bool] = 0
+    Unlock04 [bool] = 0
+    Unlock05 [bool] = 0
+    Unlock06 [bool] = 0
+    Unlock07 [bool] = 0
+    Unlock08 [bool] = 0
+    Unlock09 [bool] = 0
+    Unlock10 [bool] = 0
+    Unlock11 [bool] = 0
+    Unlock12 [bool] = 0
+    Unlock13 [bool] = 0
+    Unlock14 [bool] = 0
+    Unlock15 [bool] = 0
+  </>
+</>
+<Garage>
+  Version [float] = 1.2000000476837158
+  <Musclecar_01>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_02>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_03>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_04>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_05>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_06>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_07>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_08>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_09>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_10>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_11>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_12>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_13>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_14>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_15>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_16>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_Drone>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_01>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_02>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_03>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_04>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_05>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_06>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_07>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_08>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_09>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_10>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_11>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_12>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_13>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_14>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_15>
+    PaletteIndex [int] = 0
+  </>
+  <Supercar_16>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_01>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_02>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_03>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_04>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_05>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_06>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_07>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_08>
+    PaletteIndex [int] = 0
+  </>
+  <Truck_Demolition>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_01>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_02>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_03>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_04>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_05>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_06>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_07>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_08>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_09>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_10>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_11>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_12>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_13>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_14>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_15>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_16>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_17>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_18>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_19>
+    PaletteIndex [int] = 0
+  </>
+  <Unique_20>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_01>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_02>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_03>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_04>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_05>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_06>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_07>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_08>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_09>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_10>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_11>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_12>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_13>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_14>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_15>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_16>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_17>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_18>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_19>
+    PaletteIndex [int] = 0
+  </>
+  <Placeholder_20>
+    PaletteIndex [int] = 0
+  </>
+  <Musclecar_Ghost>
+    PaletteIndex [int] = 0
+  </>
+  <NemesisTruck01>
+    PaletteIndex [int] = 0
+  </>
+  FavouriteVehicle0 [int] = -2118832087
+  FavouriteVehicle1 [int] = 0
+  FavouriteVehicle2 [int] = 0
+</>
+<Online>
+  Version [float] = 1.0099999904632568
+  RaceForm [int] = 99
+  RaceFormGuide [int] = 1
+  RaceStartedMarker [bool] = 0
+  NumDisconnects [int] = 0
+  <RVData>
+  </>
+</>
+<TrackRecords>
+  Version [float] = 1.0800000429153442
+  LH0 [int] = 1545159965
+</>
+<Decals>
+  HasPureSave [bool] = 0
+</>
+<Controls>
+  Version [float] = 1.0099999904632568
+  <DecalAnchoviesPC>
+  </>
+  <Controls>
+    ControlsVersionNumber [float] = 1
+    MaxElements [int] = 32
+    Elements [int] = 32
+    Size [int] = 45184
+  </>
+</>
+</>

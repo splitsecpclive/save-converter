@@ -42,3 +42,34 @@ details{margin:.5rem 0}
 .preview-block p:first-child{margin-top:.5rem}
 #detected{margin-top:1rem}
 [hidden]{display:none!important}
+
+h3{font-size:1.05rem;margin:0 0 .5rem}h4{font-size:.95rem;margin:.75rem 0 .3rem;color:var(--orange-text)}
+.content-card{border-top:1px solid rgba(255,255,255,.1);padding:.75rem 0}
+.content-card:first-child{border-top:0;padding-top:0}
+.headline{margin:.25rem 0 .5rem;font-weight:600}
+.row{display:flex;gap:.75rem;justify-content:space-between;margin:.15rem 0;font-size:.9375rem;border-bottom:1px dotted rgba(255,255,255,.07);padding-bottom:.15rem}
+.row-label{color:rgba(222,226,230,.7)}
+.row-value{text-align:right;font-variant-numeric:tabular-nums}
+.guess{font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--orange);color:var(--orange-text);border-radius:.25rem;padding:0 .3rem;vertical-align:middle;margin-left:.2rem}
+.episodes{display:grid;grid-template-columns:repeat(6,1fr);gap:.35rem;margin:.5rem 0}
+.episode{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:.375rem;padding:.3rem .4rem;display:flex;justify-content:space-between;align-items:center;gap:.25rem}
+.episode-name{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75);font-size:.8rem}
+.stars{letter-spacing:.05em;font-size:.7rem;color:rgba(255,255,255,.18)}
+.star.done{color:var(--orange-hi)}
+.facts{margin:.35rem 0}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stats-col h4{margin-top:0}
+.paint-list{margin:.25rem 0;padding-left:1.25rem;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:.25rem;margin:.35rem 0}
+.chip{font-size:.75rem;padding:.1rem .4rem;border-radius:1rem;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5)}
+.chip.on{border-color:var(--orange);color:var(--orange-text)}
+table.bindings{border-collapse:collapse;width:100%;font-size:.85rem;margin:.25rem 0}
+table.bindings th,table.bindings td{text-align:left;padding:.15rem .4rem;border-bottom:1px solid rgba(255,255,255,.08)}
+table.bindings th{color:var(--orange-text);font-weight:500}
+td.raw{font-family:ui-monospace,monospace;color:rgba(222,226,230,.6);font-size:.8rem}
+#advanced{margin-top:1rem;border-top:1px solid rgba(255,255,255,.12);padding-top:.75rem}
+#advsummary{font-size:.875rem;color:rgba(222,226,230,.7)}
+@media (max-width:36rem){.stats-grid{grid-template-columns:1fr}.episodes{grid-template-columns:repeat(4,1fr)}}
+.episode.done{border-color:rgba(234,88,12,.55);background:rgba(194,65,12,.12)}
+.episode.done .episode-name{color:var(--orange-text)}
+.star{color:rgba(255,255,255,.22)}

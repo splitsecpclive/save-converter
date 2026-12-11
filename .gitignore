@@ -1,3 +1,9 @@
 node_modules
 dist
 research/samples/
+research/__pycache__/
+# raw capture and value dumps: regenerate from a save you own
+research/save-log.jsonl
+research/tree.txt
+research/tree2.txt
+research/season.txt

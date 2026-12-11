@@ -1,0 +1,1778 @@
+caller groups: 194
+
+== ret 0x774496  records=2  begins=['progFlags', 'progFlags']
+
+== ret 0x7744ce  records=2  begins=[]
+   ESPF_UNLOCKED_QUICK_PLAY_TRACK [bool] = 0
+   ESPF_UNLOCKED_QUICK_PLAY_TRACK [bool] = 0
+
+== ret 0x7744f3  records=2  begins=[]
+   ESPF_UNLOCKED_QUICK_PLAY_GAME_MODE [bool] = 0
+   ESPF_UNLOCKED_QUICK_PLAY_GAME_MODE [bool] = 0
+
+== ret 0x77453b  records=2  begins=[]
+
+== ret 0x773028  records=2  begins=['newQuickPlayTracks', 'newQuickPlayTracks']
+
+== ret 0x77320e  records=38  begins=[]
+   airport_test_03A [bool] = 0
+   docksA [bool] = 0
+   docksB [bool] = 0
+   docksC [bool] = 0
+   docksD [bool] = 0
+   DowntownA [bool] = 0
+   DowntownB [bool] = 0
+   DowntownC [bool] = 0
+   end_sequenceA [bool] = 0
+   GraveyardA [bool] = 0
+   GraveyardB [bool] = 0
+   nem_downtownA [bool] = 0
+   nem_graveyardA [bool] = 0
+   nem_graveyardB [bool] = 0
+   nem_stormA [bool] = 0
+   nem_trainingA [bool] = 0
+   nem_warehouseA [bool] = 0
+   PowerplantA [bool] = 0
+   PowerplantB [bool] = 0
+   airport_test_03A [bool] = 0
+   docksA [bool] = 0
+   docksB [bool] = 0
+   docksC [bool] = 0
+   docksD [bool] = 0
+   DowntownA [bool] = 0
+   DowntownB [bool] = 0
+   DowntownC [bool] = 0
+   end_sequenceA [bool] = 0
+   GraveyardA [bool] = 0
+   GraveyardB [bool] = 0
+   nem_downtownA [bool] = 0
+   nem_graveyardA [bool] = 0
+   nem_graveyardB [bool] = 0
+   nem_stormA [bool] = 0
+   nem_trainingA [bool] = 0
+   nem_warehouseA [bool] = 0
+   PowerplantA [bool] = 0
+   PowerplantB [bool] = 0
+
+== ret 0x7732a2  records=2  begins=[]
+
+== ret 0x7732fb  records=2  begins=['newQuickPlayGameModes', 'newQuickPlayGameModes']
+
+== ret 0x773461  records=50  begins=[]
+   AISkillTests [bool] = 0
+   CarCapture1 [bool] = 0
+   CarCapture2 [bool] = 0
+   CarCapture3 [bool] = 0
+   CarCapture4 [bool] = 0
+   ChampRace [bool] = 0
+   Demolition [bool] = 0
+   Development [bool] = 0
+   Elimination [bool] = 0
+   EndSequence [bool] = 0
+   FinalChampRace [bool] = 0
+   HelicopterRevenge [bool] = 0
+   HelicopterSurvival [bool] = 0
+   LearningAll [bool] = 0
+   LearningDrift [bool] = 0
+   LearningHazzards [bool] = 0
+   LearningJustRecord [bool] = 0
+   Nemesis [bool] = 0
+   NemesisMulti [bool] = 0
+   NemesisSplitScreen [bool] = 0
+   QuickRace [bool] = 0
+   TimeTrial [bool] = 0
+   TimeTrialNoPowerplays [bool] = 0
+   Tutorial [bool] = 0
+   UnlockVid [bool] = 0
+   AISkillTests [bool] = 0
+   CarCapture1 [bool] = 0
+   CarCapture2 [bool] = 0
+   CarCapture3 [bool] = 0
+   CarCapture4 [bool] = 0
+   ChampRace [bool] = 0
+   Demolition [bool] = 0
+   Development [bool] = 0
+   Elimination [bool] = 0
+   EndSequence [bool] = 0
+   FinalChampRace [bool] = 0
+   HelicopterRevenge [bool] = 0
+   HelicopterSurvival [bool] = 0
+   LearningAll [bool] = 0
+   LearningDrift [bool] = 0
+   LearningHazzards [bool] = 0
+   LearningJustRecord [bool] = 0
+   Nemesis [bool] = 0
+   NemesisMulti [bool] = 0
+   NemesisSplitScreen [bool] = 0
+   QuickRace [bool] = 0
+   TimeTrial [bool] = 0
+   TimeTrialNoPowerplays [bool] = 0
+   Tutorial [bool] = 0
+   UnlockVid [bool] = 0
+
+== ret 0x7734c3  records=2  begins=[]
+
+== ret 0x773b4b  records=2  begins=['playedGameModesStr', 'playedGameModesStr']
+
+== ret 0x773bdc  records=4  begins=['0PLAYER', '1PLAYER', '0PLAYER', '1PLAYER']
+
+== ret 0x773d1d  records=100  begins=[]
+   aiskilltests [bool] = 0
+   carcapture1 [bool] = 0
+   carcapture2 [bool] = 0
+   carcapture3 [bool] = 0
+   carcapture4 [bool] = 0
+   champrace [bool] = 0
+   demolition [bool] = 0
+   development [bool] = 0
+   elimination [bool] = 0
+   endsequence [bool] = 0
+   finalchamprace [bool] = 0
+   helicopterrevenge [bool] = 0
+   helicoptersurvival [bool] = 0
+   learningall [bool] = 0
+   learningdrift [bool] = 0
+   learninghazzards [bool] = 0
+   learningjustrecord [bool] = 0
+   nemesis [bool] = 0
+   nemesismulti [bool] = 0
+   nemesissplitscreen [bool] = 0
+   quickrace [bool] = 1
+   timetrial [bool] = 0
+   timetrialnopowerplays [bool] = 0
+   tutorial [bool] = 0
+   unlockvid [bool] = 0
+   aiskilltests [bool] = 0
+   carcapture1 [bool] = 0
+   carcapture2 [bool] = 0
+   carcapture3 [bool] = 0
+   carcapture4 [bool] = 0
+   champrace [bool] = 0
+   demolition [bool] = 0
+   development [bool] = 0
+   elimination [bool] = 0
+   endsequence [bool] = 0
+   finalchamprace [bool] = 0
+   helicopterrevenge [bool] = 0
+   helicoptersurvival [bool] = 0
+   learningall [bool] = 0
+   learningdrift [bool] = 0
+   learninghazzards [bool] = 0
+   learningjustrecord [bool] = 0
+   nemesis [bool] = 0
+   nemesismulti [bool] = 0
+   nemesissplitscreen [bool] = 0
+   quickrace [bool] = 0
+   timetrial [bool] = 0
+   timetrialnopowerplays [bool] = 0
+   tutorial [bool] = 0
+   unlockvid [bool] = 0
+   aiskilltests [bool] = 0
+   carcapture1 [bool] = 0
+   carcapture2 [bool] = 0
+   carcapture3 [bool] = 0
+   carcapture4 [bool] = 0
+   champrace [bool] = 0
+   demolition [bool] = 0
+   development [bool] = 0
+   elimination [bool] = 0
+   endsequence [bool] = 0
+   finalchamprace [bool] = 0
+   helicopterrevenge [bool] = 0
+   helicoptersurvival [bool] = 0
+   learningall [bool] = 0
+   learningdrift [bool] = 0
+   learninghazzards [bool] = 0
+   learningjustrecord [bool] = 0
+   nemesis [bool] = 0
+   nemesismulti [bool] = 0
+   nemesissplitscreen [bool] = 0
+   quickrace [bool] = 1
+   timetrial [bool] = 0
+   timetrialnopowerplays [bool] = 0
+   tutorial [bool] = 0
+   unlockvid [bool] = 0
+   aiskilltests [bool] = 0
+   carcapture1 [bool] = 0
+   carcapture2 [bool] = 0
+   carcapture3 [bool] = 0
+   carcapture4 [bool] = 0
+   champrace [bool] = 0
+   demolition [bool] = 0
+   development [bool] = 0
+   elimination [bool] = 0
+   endsequence [bool] = 0
+   finalchamprace [bool] = 0
+   helicopterrevenge [bool] = 0
+   helicoptersurvival [bool] = 0
+   learningall [bool] = 0
+   learningdrift [bool] = 0
+   learninghazzards [bool] = 0
+   learningjustrecord [bool] = 0
+   nemesis [bool] = 0
+   nemesismulti [bool] = 0
+   nemesissplitscreen [bool] = 0
+   quickrace [bool] = 0
+   timetrial [bool] = 0
+   timetrialnopowerplays [bool] = 0
+   tutorial [bool] = 0
+   unlockvid [bool] = 0
+
+== ret 0x773de4  records=4  begins=[]
+
+== ret 0x773e2b  records=2  begins=[]
+
+== ret 0x7759b6  records=24  begins=['Episode0', 'Episode1', 'Episode2', 'Episode3', 'Episode4', 'Episode5', 'Episode6', 'Episode7', 'Episode8', 'Episode9', 'Episode10', 'Episode11', 'Episode0', 'Episode1', 'Episode2', 'Episode3', 'Episode4', 'Episode5', 'Episode6', 'Episode7', 'Episode8', 'Episode9', 'Episode10', 'Episode11']
+
+== ret 0x774b55  records=144  begins=['Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5', 'Event0', 'Event1', 'Event2', 'Event3', 'Event4', 'Event5']
+
+== ret 0x7793f5  records=144  begins=[]
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+   Position [int] = -1
+
+== ret 0x77943b  records=144  begins=[]
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+   Score [int] = -1
+
+== ret 0x77947f  records=144  begins=[]
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+   Time [float] = -1
+
+== ret 0x7794a5  records=144  begins=[]
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 1
+   ShownUnlockedAnim [bool] = 0
+   ShownUnlockedAnim [bool] = 0
+
+== ret 0x774b7c  records=144  begins=[]
+
+== ret 0x774ba9  records=24  begins=['Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode', 'Episode']
+
+== ret 0x774bd0  records=24  begins=[]
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+   PowerplaysTriggered [int] = 0
+
+== ret 0x774bef  records=24  begins=[]
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+   Crashes [int] = 0
+
+== ret 0x774c0e  records=24  begins=[]
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+   RouteChangersTriggered [int] = 0
+
+== ret 0x774c2d  records=24  begins=[]
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+   DistanceDriven [int] = 0
+
+== ret 0x774c4c  records=24  begins=[]
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+   NearMisses [int] = 0
+
+== ret 0x774c6b  records=24  begins=[]
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+   AirTime [int] = 0
+
+== ret 0x774c8a  records=24  begins=[]
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+   RivalsWrecked [int] = 0
+
+== ret 0x774c98  records=24  begins=[]
+
+== ret 0x774cba  records=24  begins=[]
+   PlayOrder [int] = 0
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = 0
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+   PlayOrder [int] = -1
+
+== ret 0x774cd2  records=24  begins=[]
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+   PlayedComingUpMovie [bool] = 0
+
+== ret 0x7759de  records=24  begins=[]
+
+== ret 0x77629a  records=2  begins=['championship', 'championship']
+
+== ret 0x775bdd  records=2  begins=['championshipTable', 'championshipTable']
+
+== ret 0x775c38  records=16  begins=['player0', 'player1', 'player2', 'player3', 'player4', 'player5', 'player6', 'player7', 'player0', 'player1', 'player2', 'player3', 'player4', 'player5', 'player6', 'player7']
+
+== ret 0x775d2f  records=16  begins=[]
+
+== ret 0x775d65  records=2  begins=[]
+
+== ret 0x775dda  records=4  begins=['leaderboard', 'oldLeaderboard', 'leaderboard', 'oldLeaderboard']
+
+== ret 0x775e4a  records=32  begins=['index0', 'index1', 'index2', 'index3', 'index4', 'index5', 'index6', 'index7', 'index0', 'index1', 'index2', 'index3', 'index4', 'index5', 'index6', 'index7', 'index0', 'index1', 'index2', 'index3', 'index4', 'index5', 'index6', 'index7', 'index0', 'index1', 'index2', 'index3', 'index4', 'index5', 'index6', 'index7']
+
+== ret 0x775e9d  records=32  begins=[]
+   playerIndex [int] = 0
+   playerIndex [int] = 1
+   playerIndex [int] = 2
+   playerIndex [int] = 3
+   playerIndex [int] = 4
+   playerIndex [int] = 5
+   playerIndex [int] = 6
+   playerIndex [int] = 7
+   playerIndex [int] = 0
+   playerIndex [int] = 1
+   playerIndex [int] = 2
+   playerIndex [int] = 3
+   playerIndex [int] = 4
+   playerIndex [int] = 5
+   playerIndex [int] = 6
+   playerIndex [int] = 7
+   playerIndex [int] = 0
+   playerIndex [int] = 1
+   playerIndex [int] = 2
+   playerIndex [int] = 3
+   playerIndex [int] = 4
+   playerIndex [int] = 5
+   playerIndex [int] = 6
+   playerIndex [int] = 7
+   playerIndex [int] = 0
+   playerIndex [int] = 1
+   playerIndex [int] = 2
+   playerIndex [int] = 3
+   playerIndex [int] = 4
+   playerIndex [int] = 5
+   playerIndex [int] = 6
+   playerIndex [int] = 7
+
+== ret 0x775ebd  records=32  begins=[]
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+   championshipPoints [int] = 0
+
+== ret 0x775f0e  records=32  begins=[]
+
+== ret 0x775f5b  records=4  begins=[]
+
+== ret 0x7762f8  records=2  begins=[]
+
+== ret 0x41b1e9  records=2  begins=[]
+
+== ret 0x41ad60  records=2  begins=['Unlockables', 'Unlockables']
+
+== ret 0x41adad  records=2  begins=[]
+   Version [float] = 1.0099999904632568
+   Version [float] = 1.0099999904632568
+
+== ret 0x41ae2b  records=2  begins=['DLC', 'DLC']
+
+== ret 0x41ae80  records=32  begins=[]
+   Unlock00 [bool] = 0
+   Unlock01 [bool] = 0
+   Unlock02 [bool] = 0
+   Unlock03 [bool] = 0
+   Unlock04 [bool] = 0
+   Unlock05 [bool] = 0
+   Unlock06 [bool] = 0
+   Unlock07 [bool] = 0
+   Unlock08 [bool] = 0
+   Unlock09 [bool] = 0
+   Unlock10 [bool] = 0
+   Unlock11 [bool] = 0
+   Unlock12 [bool] = 0
+   Unlock13 [bool] = 0
+   Unlock14 [bool] = 0
+   Unlock15 [bool] = 0
+   Unlock00 [bool] = 0
+   Unlock01 [bool] = 0
+   Unlock02 [bool] = 0
+   Unlock03 [bool] = 0
+   Unlock04 [bool] = 0
+   Unlock05 [bool] = 0
+   Unlock06 [bool] = 0
+   Unlock07 [bool] = 0
+   Unlock08 [bool] = 0
+   Unlock09 [bool] = 0
+   Unlock10 [bool] = 0
+   Unlock11 [bool] = 0
+   Unlock12 [bool] = 0
+   Unlock13 [bool] = 0
+   Unlock14 [bool] = 0
+   Unlock15 [bool] = 0
+
+== ret 0x41aea9  records=2  begins=[]
+
+== ret 0x41aeb9  records=2  begins=[]
+
+== ret 0x41a874  records=2  begins=['Garage', 'Garage']
+
+== ret 0x41a8b8  records=2  begins=[]
+   Version [float] = 1.2000000476837158
+   Version [float] = 1.2000000476837158
+
+== ret 0x41a958  records=168  begins=['Musclecar_01', 'Musclecar_02', 'Musclecar_03', 'Musclecar_04', 'Musclecar_05', 'Musclecar_06', 'Musclecar_07', 'Musclecar_08', 'Musclecar_09', 'Musclecar_10', 'Musclecar_11', 'Musclecar_12', 'Musclecar_13', 'Musclecar_14', 'Musclecar_15', 'Musclecar_16', 'Musclecar_Drone', 'Supercar_01', 'Supercar_02', 'Supercar_03', 'Supercar_04', 'Supercar_05', 'Supercar_06', 'Supercar_07', 'Supercar_08', 'Supercar_09', 'Supercar_10', 'Supercar_11', 'Supercar_12', 'Supercar_13', 'Supercar_14', 'Supercar_15', 'Supercar_16', 'Truck_01', 'Truck_02', 'Truck_03', 'Truck_04', 'Truck_05', 'Truck_06', 'Truck_07', 'Truck_08', 'Truck_Demolition', 'Unique_01', 'Unique_02', 'Unique_03', 'Unique_04', 'Unique_05', 'Unique_06', 'Unique_07', 'Unique_08', 'Unique_09', 'Unique_10', 'Unique_11', 'Unique_12', 'Unique_13', 'Unique_14', 'Unique_15', 'Unique_16', 'Unique_17', 'Unique_18', 'Unique_19', 'Unique_20', 'Placeholder_01', 'Placeholder_02', 'Placeholder_03', 'Placeholder_04', 'Placeholder_05', 'Placeholder_06', 'Placeholder_07', 'Placeholder_08', 'Placeholder_09', 'Placeholder_10', 'Placeholder_11', 'Placeholder_12', 'Placeholder_13', 'Placeholder_14', 'Placeholder_15', 'Placeholder_16', 'Placeholder_17', 'Placeholder_18', 'Placeholder_19', 'Placeholder_20', 'Musclecar_Ghost', 'NemesisTruck01', 'Musclecar_01', 'Musclecar_02', 'Musclecar_03', 'Musclecar_04', 'Musclecar_05', 'Musclecar_06', 'Musclecar_07', 'Musclecar_08', 'Musclecar_09', 'Musclecar_10', 'Musclecar_11', 'Musclecar_12', 'Musclecar_13', 'Musclecar_14', 'Musclecar_15', 'Musclecar_16', 'Musclecar_Drone', 'Supercar_01', 'Supercar_02', 'Supercar_03', 'Supercar_04', 'Supercar_05', 'Supercar_06', 'Supercar_07', 'Supercar_08', 'Supercar_09', 'Supercar_10', 'Supercar_11', 'Supercar_12', 'Supercar_13', 'Supercar_14', 'Supercar_15', 'Supercar_16', 'Truck_01', 'Truck_02', 'Truck_03', 'Truck_04', 'Truck_05', 'Truck_06', 'Truck_07', 'Truck_08', 'Truck_Demolition', 'Unique_01', 'Unique_02', 'Unique_03', 'Unique_04', 'Unique_05', 'Unique_06', 'Unique_07', 'Unique_08', 'Unique_09', 'Unique_10', 'Unique_11', 'Unique_12', 'Unique_13', 'Unique_14', 'Unique_15', 'Unique_16', 'Unique_17', 'Unique_18', 'Unique_19', 'Unique_20', 'Placeholder_01', 'Placeholder_02', 'Placeholder_03', 'Placeholder_04', 'Placeholder_05', 'Placeholder_06', 'Placeholder_07', 'Placeholder_08', 'Placeholder_09', 'Placeholder_10', 'Placeholder_11', 'Placeholder_12', 'Placeholder_13', 'Placeholder_14', 'Placeholder_15', 'Placeholder_16', 'Placeholder_17', 'Placeholder_18', 'Placeholder_19', 'Placeholder_20', 'Musclecar_Ghost', 'NemesisTruck01']
+
+== ret 0x41a985  records=168  begins=[]
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+   PaletteIndex [int] = 0
+
+== ret 0x41a98f  records=168  begins=[]
+
+== ret 0x41a9f5  records=6  begins=[]
+   FavouriteVehicle0 [int] = -2118832087
+   FavouriteVehicle1 [int] = 0
+   FavouriteVehicle2 [int] = 0
+   FavouriteVehicle0 [int] = -2118832087
+   FavouriteVehicle1 [int] = 0
+   FavouriteVehicle2 [int] = 0
+
+== ret 0x41aa1b  records=2  begins=[]
+
+== ret 0x41a30b  records=2  begins=['Online', 'Online']
+
+== ret 0x41a34a  records=2  begins=[]
+   Version [float] = 1.0099999904632568
+   Version [float] = 1.0099999904632568
+
+== ret 0x41a3d3  records=2  begins=[]
+   RaceForm [int] = 99
+   RaceForm [int] = 99
+
+== ret 0x41a3f2  records=2  begins=[]
+   RaceFormGuide [int] = 1
+   RaceFormGuide [int] = 1
+
+== ret 0x41a407  records=2  begins=[]
+   RaceStartedMarker [bool] = 0
+   RaceStartedMarker [bool] = 0
+
+== ret 0x41a420  records=2  begins=[]
+   NumDisconnects [int] = 0
+   NumDisconnects [int] = 0
+
+== ret 0x41a430  records=2  begins=['RVData', 'RVData']
+
+== ret 0x41a4ea  records=2  begins=[]
+
+== ret 0x41a4f8  records=2  begins=[]
+
+== ret 0x41a0d9  records=2  begins=['TrackRecords', 'TrackRecords']
+
+== ret 0x41a118  records=2  begins=[]
+   Version [float] = 1.0800000429153442
+   Version [float] = 1.0800000429153442
+
+== ret 0x419e43  records=2  begins=[]
+   LH0 [int] = 1545159965
+   LH0 [int] = 1545159965
+
+== ret 0x41a19d  records=2  begins=[]
+
+== ret 0x419d28  records=2  begins=['Decals', 'Decals']
+
+== ret 0x419d53  records=2  begins=[]
+   HasPureSave [bool] = 0
+   HasPureSave [bool] = 0
+
+== ret 0x419d66  records=2  begins=[]
+
+== ret 0x419c19  records=2  begins=['Controls', 'Controls']
+
+== ret 0x419c5b  records=2  begins=[]
+   Version [float] = 1.0099999904632568
+   Version [float] = 1.0099999904632568
+
+== ret 0xa17d3b  records=2  begins=['DecalAnchoviesPC', 'DecalAnchoviesPC']
+
+== ret 0xa17dd3  records=2  begins=[]
+
+== ret 0x78a9d3  records=2  begins=['Controls', 'Controls']
+
+== ret 0x78aa12  records=2  begins=[]
+   ControlsVersionNumber [float] = 1
+   ControlsVersionNumber [float] = 1
+
+== ret 0x78aab7  records=2  begins=[]
+   MaxElements [int] = 32
+   MaxElements [int] = 32
+
+== ret 0x78aad0  records=2  begins=[]
+   Elements [int] = 32
+   Elements [int] = 32
+
+== ret 0x78aae9  records=2  begins=[]
+   Size [int] = 45184
+   Size [int] = 45184
+
+== ret 0x78abe7  records=2  begins=[]
+
+== ret 0x419cd4  records=2  begins=[]
+
+== ret 0xa3792d  records=3  begins=[]
+
+== ret 0xa389b6  records=2  begins=['Root', 'Root']
+
+== ret 0xa389e3  records=2  begins=[]
+   FileVersion [float] = 1.0099999904632568
+   FileVersion [float] = 1
+
+== ret 0xa12a18  records=1  begins=['Settings']
+
+== ret 0xa12a56  records=1  begins=[]
+   Version [float] = 1.0099999904632568
+
+== ret 0xa12a98  records=1  begins=[]
+   ScreenWidth [int] = 2560
+
+== ret 0xa12ab4  records=1  begins=[]
+   ScreenHeight [int] = 1440
+
+== ret 0xa12acc  records=1  begins=[]
+   VSync [bool] = 1
+
+== ret 0xa12ada  records=1  begins=[]
+
+== ret 0x41c599  records=1  begins=['Settings']
+
+== ret 0x41c5db  records=1  begins=[]
+   Version [float] = 1
+
+== ret 0x78a628  records=1  begins=['Settings']
+
+== ret 0x78a65a  records=1  begins=[]
+   AudioVolume [float] = 0.75
+
+== ret 0x78a685  records=1  begins=[]
+   MusicVolume [float] = 0.75
+
+== ret 0x78a6b0  records=1  begins=[]
+   Brightness [float] = 0.5
+
+== ret 0x78a6cb  records=1  begins=[]
+   Control Variation [string] = None
+
+== ret 0xa3b921  records=1  begins=[]
+   Control Variation [string] = Controller Config A
+
+== ret 0x78a6e0  records=1  begins=[]
+   VibrationEnabled [bool] = 1
+
+== ret 0x78a6f5  records=1  begins=[]
+   SplitScreenVertically [bool] = 1
+
+== ret 0x78a717  records=1  begins=[]
+   OptionVersionNumber [int] = 1
+
+== ret 0x78a762  records=1  begins=[]
+   Difficulty [int] = 1
+
+== ret 0x78a793  records=1  begins=[]
+   GfxQuality [int] = 2
+
+== ret 0x78a7a1  records=1  begins=[]
+
+== ret 0x41c654  records=1  begins=[]
+
+== ret 0x41c330  records=1  begins=['QuickRace']
+
+== ret 0x41c36f  records=1  begins=[]
+   Version [float] = 1.7000000476837158
+
+== ret 0x41c435  records=15  begins=[]
+   reminder0 [int] = -21
+   reminder1 [int] = -1
+   reminder2 [int] = -22
+   reminder3 [int] = -38
+   reminder4 [int] = 2
+   reminder5 [int] = 2
+   reminder6 [int] = 0
+   reminder7 [int] = 10000000
+   reminder8 [int] = 10000000
+   reminder9 [int] = 1
+   reminder10 [int] = 1
+   reminder11 [int] = 1
+   reminder12 [int] = 1
+   reminder13 [int] = 10000000
+   reminder14 [int] = 3
+
+== ret 0x41c45f  records=1  begins=[]
+
+== ret 0x41b819  records=1  begins=['GameProgression']
+
+== ret 0x41b858  records=1  begins=[]
+   Version [float] = 2.200000047683716
+
+== ret 0x41b8c3  records=1  begins=['Total']
+
+== ret 0x41b8ed  records=1  begins=[]
+   PowerplaysTriggered [int] = 38
+
+== ret 0x41b90f  records=1  begins=[]
+   Crashes [int] = 9
+
+== ret 0x41b931  records=1  begins=[]
+   RouteChangersTriggered [int] = 18
+
+== ret 0x41b953  records=1  begins=[]
+   DistanceDriven [int] = 103728
+
+== ret 0x41b975  records=1  begins=[]
+   NearMisses [int] = 23
+
+== ret 0x41b997  records=1  begins=[]
+   AirTime [int] = 23760
+
+== ret 0x41b9b9  records=1  begins=[]
+   RivalsWrecked [int] = 48
+
+== ret 0x41b9db  records=1  begins=[]
+   TotalDrift [int] = 18143
+
+== ret 0x41b9fd  records=1  begins=[]
+   BestDrift [int] = 1981
+
+== ret 0x41ba1f  records=1  begins=[]
+   TrucksPassed [int] = 0
+
+== ret 0x41ba41  records=1  begins=[]
+   SuddenDeathTime [int] = 0
+
+== ret 0x41ba63  records=1  begins=[]
+   TruckCombo [int] = 0
+
+== ret 0x41ba85  records=1  begins=[]
+   ChopperWavesPassed [int] = 0
+
+== ret 0x41baa7  records=1  begins=[]
+   ChopperPerfectWaves [int] = 0
+
+== ret 0x41bac9  records=1  begins=[]
+   AirStrikeCombo [int] = 0
+
+== ret 0x41baeb  records=1  begins=[]
+   MissilesReturned [int] = 0
+
+== ret 0x41bb0d  records=1  begins=[]
+   EliminationSurvived [int] = 0
+
+== ret 0x41bb2f  records=1  begins=[]
+   PlayTimeRace [int] = 2241
+
+== ret 0x41bb51  records=1  begins=[]
+   PlayTimeElimination [int] = 0
+
+== ret 0x41bb73  records=1  begins=[]
+   PlayTimeSurvival [int] = 0
+
+== ret 0x41bb95  records=1  begins=[]
+   PlayTimeAirStrike [int] = 0
+
+== ret 0x41bbb7  records=1  begins=[]
+   PlayTimeAirRevenge [int] = 0
+
+== ret 0x41bbd9  records=1  begins=[]
+   PlayTimeTimeTrial [int] = 0
+
+== ret 0x41bbfb  records=1  begins=[]
+   PlayTimeTotal [int] = 2241
+
+== ret 0x41bc1d  records=1  begins=[]
+   TimeSpentWatchingYourselfGetWrecked [int] = 24958
+
+== ret 0x41bc2b  records=1  begins=[]
+
+== ret 0x41bc3b  records=1  begins=['Best']
+
+== ret 0x41bc65  records=1  begins=[]
+   PowerplaysTriggered [int] = 7
+
+== ret 0x41bc87  records=1  begins=[]
+   Crashes [int] = 3
+
+== ret 0x41bca9  records=1  begins=[]
+   RouteChangersTriggered [int] = 3
+
+== ret 0x41bccb  records=1  begins=[]
+   DistanceDriven [int] = 12966
+
+== ret 0x41bced  records=1  begins=[]
+   NearMisses [int] = 7
+
+== ret 0x41bd0f  records=1  begins=[]
+   AirTime [int] = 4587
+
+== ret 0x41bd31  records=1  begins=[]
+   RivalsWrecked [int] = 9
+
+== ret 0x41bd53  records=1  begins=[]
+   TotalDrift [int] = 2851
+
+== ret 0x41bd75  records=1  begins=[]
+   BestDrift [int] = 294
+
+== ret 0x41bd97  records=1  begins=[]
+   TrucksPassed [int] = 0
+
+== ret 0x41bdb9  records=1  begins=[]
+   SuddenDeathTime [int] = 0
+
+== ret 0x41bddb  records=1  begins=[]
+   TruckCombo [int] = 0
+
+== ret 0x41bdfd  records=1  begins=[]
+   ChopperWavesPassed [int] = 0
+
+== ret 0x41be1f  records=1  begins=[]
+   ChopperPerfectWaves [int] = 0
+
+== ret 0x41be41  records=1  begins=[]
+   AirStrikeCombo [int] = 0
+
+== ret 0x41be63  records=1  begins=[]
+   MissilesReturned [int] = 0
+
+== ret 0x41be85  records=1  begins=[]
+   EliminationSurvived [int] = 0
+
+== ret 0x41bea7  records=1  begins=[]
+   PlayTimeRace [int] = 532
+
+== ret 0x41bec9  records=1  begins=[]
+   PlayTimeElimination [int] = 0
+
+== ret 0x41beeb  records=1  begins=[]
+   PlayTimeSurvival [int] = 0
+
+== ret 0x41bf0d  records=1  begins=[]
+   PlayTimeAirStrike [int] = 0
+
+== ret 0x41bf2f  records=1  begins=[]
+   PlayTimeAirRevenge [int] = 0
+
+== ret 0x41bf51  records=1  begins=[]
+   PlayTimeTimeTrial [int] = 0
+
+== ret 0x41bf73  records=1  begins=[]
+   PlayTimeTotal [int] = 532
+
+== ret 0x41bf95  records=1  begins=[]
+   TimeSpentWatchingYourselfGetWrecked [int] = 8510
+
+== ret 0x41bfa3  records=1  begins=[]
+
+== ret 0x41bfb9  records=1  begins=[]
+   ShownSeasonModeTutorialVideo [bool] = 0
+
+== ret 0x41bfce  records=1  begins=[]
+   ShownHelicopterRevengeTutorialVideo [bool] = 1
+
+== ret 0x41bfe3  records=1  begins=[]
+   ShownHelicopterSurvivalTutorialVideo [bool] = 1
+
+== ret 0x41bff8  records=1  begins=[]
+   ShownDemolitionTutorialVideo [bool] = 1
+
+== ret 0x41c00d  records=1  begins=[]
+   ShownEliminationTutorialVideo [bool] = 1
+
+== ret 0x41c022  records=1  begins=[]
+   ShownNemesisTutorialVide [bool] = 1
+
+== ret 0x41c037  records=1  begins=[]
+   ShownTimeTrialTutorialVideo [bool] = 1
+
+== ret 0x41c04c  records=1  begins=[]
+   HasPlayedTutorial [bool] = 1
+
+== ret 0x41c06e  records=1  begins=[]
+   NumTakedownsTrigged [int] = 0
+
+== ret 0x41c0b4  records=1  begins=[]
+   HudSlowMoFlags [int] = 65533
+
+== ret 0x41c0c2  records=1  begins=[]
+
+== ret 0x41afb9  records=1  begins=['SeasonMode']
+
+== ret 0x41aff8  records=1  begins=[]
+   Version [float] = 1.0399999618530273
+
+== ret 0x41b06c  records=1  begins=[]
+   CurrentEpisode [int] = 0
+
+== ret 0x41b097  records=1  begins=[]
+   RaceDCB [float] = 0
+
+== ret 0x41b0c2  records=1  begins=[]
+   ChopperDCB [float] = 0
+
+== ret 0x41b0ed  records=1  begins=[]
+   NemesisDCB [float] = 0
+
+== ret 0x41b118  records=1  begins=[]
+   TimeTrialDCB [float] = 0
+
+== ret 0x41b137  records=1  begins=[]
+   mLastEventsFinishingPositions[0] [int] = 0
+
+== ret 0x41b156  records=1  begins=[]
+   mLastEventsFinishingPositions[1] [int] = 0
+
+== ret 0x41b175  records=1  begins=[]
+   mLastEventsFinishingPositions[2] [int] = 0
+
+== ret 0x41b194  records=1  begins=[]
+   mLastEventsFinishingPositions[3] [int] = 0
+
+== ret 0x41b1b3  records=1  begins=[]
+   mLastEventsFinishingPositions[4] [int] = 7

@@ -1,7 +1,11 @@
-import * as reloaded from './format/reloaded';
-import { crypt } from './format/cipher';
 import { detect } from './format/detect';
+import { decodeSave } from './format/payload';
 import type { Variant } from './format/save';
+
+export interface ByteRange {
+  start: number;
+  end: number;
+}
 
 export interface Inspection {
   variant: Variant;
@@ -12,29 +16,43 @@ export interface Inspection {
   zeroPercent: number;
   strings: { offset: number; text: string }[];
   hexdump: string;
+  /** Bytes hidden from every rendered form (account credentials). */
+  maskedBytes: number;
 }
 
+const overlaps = (a: number, b: number, ranges: ByteRange[]) =>
+  ranges.some((r) => a < r.end && b > r.start);
+
 /** Read-only view of a save. Returns plain data; there is no way to write anything back. */
-export function inspect(file: Uint8Array, minString = 6): Inspection {
-  const variant = detect(file);
-  const p = variant === 'retail' ? crypt(file) : variant === 'reloaded' ? reloaded.decode(file).payload : file;
-  const v = new DataView(p.buffer);
+export function inspect(file: Uint8Array, minString = 6, mask: ByteRange[] = []): Inspection {
+  const { variant, payload: p } = decodeSave(file);
+  const v = new DataView(p.buffer, p.byteOffset, p.byteLength);
   const strings: Inspection['strings'] = [];
   let start = -1;
   for (let i = 0; i <= p.length; i++) {
     const printable = i < p.length && p[i] >= 0x20 && p[i] < 0x7f;
     if (printable && start < 0) start = i;
     if (!printable && start >= 0) {
-      if (i - start >= minString) strings.push({ offset: start, text: String.fromCharCode(...p.subarray(start, i)) });
+      const end = i;
+      if (end - start >= minString && !overlaps(start, end, mask)) {
+        strings.push({ offset: start, text: String.fromCharCode(...p.subarray(start, end)) });
+      }
       start = -1;
     }
   }
+  let maskedBytes = 0;
   const lines: string[] = [];
   for (let o = 0; o < p.length; o += 16) {
     const row = p.subarray(o, o + 16);
-    const hex = [...row].map((b) => b.toString(16).padStart(2, '0')).join(' ').padEnd(47);
-    const asc = [...row].map((b) => (b >= 0x20 && b < 0x7f ? String.fromCharCode(b) : '.')).join('');
-    lines.push(`${o.toString(16).padStart(8, '0')}  ${hex}  ${asc}`);
+    const hex: string[] = [];
+    const asc: string[] = [];
+    for (const b of row) {
+      const hidden = overlaps(o + hex.length, o + hex.length + 1, mask);
+      if (hidden) maskedBytes++;
+      hex.push(hidden ? '--' : b.toString(16).padStart(2, '0'));
+      asc.push(hidden ? '·' : b >= 0x20 && b < 0x7f ? String.fromCharCode(b) : '.');
+    }
+    lines.push(`${o.toString(16).padStart(8, '0')}  ${hex.join(' ').padEnd(47)}  ${asc.join('')}`);
   }
   let zeros = 0;
   for (const b of p) if (b === 0) zeros++;
@@ -47,6 +65,7 @@ export function inspect(file: Uint8Array, minString = 6): Inspection {
     zeroPercent: Math.round((zeros / p.length) * 1000) / 10,
     strings,
     hexdump: lines.join('\n'),
+    maskedBytes,
   };
 }
 

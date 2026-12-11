@@ -2,11 +2,13 @@
 
 A static web page that runs entirely in your browser (nothing is uploaded) and:
 
-- **inspects** a Split/Second save read-only: variant, profile name, size, header, text strings and a hex dump of the decrypted data. The only edit the page offers is renaming the profile;
+- **inspects** a Split/Second save read-only and decodes what is inside: Season progress (episodes, events, results), career stats, garage paint and favourites, unlock flags, settings, controller bindings and the online block. Account credentials are always hidden, and the raw sections, readable strings and hex dump stay available under Advanced. The only edit the page offers is renaming the profile;
 - **renames** the profile stored in a save (same format out as in) and downloads it under the matching `_<hex>.sav` filename, so a save from one profile can be loaded as another;
 - **converts** saves between the retail (Steam) game and Split/Second: Revised, in both directions, and **repairs** Reloaded saves for retail.
 
-Revised is a full recompilation of the game, so it does not load retail saves and the other way round. The saves hold the same data; the only difference found so far is that retail XORs the file with a fixed key and Revised stores it unencrypted. See [`docs/save-format.md`](docs/save-format.md).
+Revised is a full recompilation of the game, so it does not load retail saves and the other way round. The saves hold the same data; the only difference found so far is that retail XORs the file with a fixed key and Revised stores it unencrypted. See [`docs/save-format.md`](docs/save-format.md) for the container and [`docs/save-fields.md`](docs/save-fields.md) for the decoded fields and how sure each meaning is.
+
+This is an unofficial community project, not affiliated with or endorsed by Disney or Black Rock Studio. Field names are derived from the user's own game executable; no game assets or bulk string dumps are included.
 
 ## Scope
 
@@ -36,10 +38,12 @@ pnpm run build   # tsc + vite build; dist/ is relative-path, host it anywhere
 pnpm run dev
 ```
 
-- `src/format/`: `cipher.ts` (the XOR), `retail.ts`, `revised.ts`, `reloaded.ts` (decode-only), `detect.ts`
+- `src/format/`: `cipher.ts` (the XOR), `retail.ts`, `revised.ts`, `reloaded.ts` (decode-only), `detect.ts`, `payload.ts` (decrypt any variant), `container.ts` (tolerant section/scalar parser), `model.ts` (typed progress/stats/garage/controls view)
+- `src/data/names.ts`: generated hash → member name/type table (regenerate with `python scripts/extract_names.py`, which reads your own `SplitSecond.exe`; only names and hashes are written)
+- `src/render.ts`: the decoded cards; `src/inspect.ts`: strings and hex dump used by the Advanced panel
 - `src/convert.ts`: the table of allowed conversions
-- `src/inspect.ts`: the read-only view
-- `research/`: scratch scripts used to work the format out. `research/samples/` holds personal saves and is not committed.
+- `research/`: scratch scripts used to work the format out. `research/samples/` holds personal saves and is not committed, and raw capture dumps (`save-log.jsonl`, `tree*.txt`) are regenerated rather than stored. `research/frida_save.py` is the Frida hook that logs the game's own serialiser calls while you save, which is how the field names and types in `docs/save-fields.md` were confirmed.
+- `tests/model.test.ts` checks the decoded fields against the sample saves; they skip when the saves are absent.
 
 ## Licence
 
