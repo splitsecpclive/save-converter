@@ -3,7 +3,7 @@
 A static web page that runs entirely in your browser (nothing is uploaded) and:
 
 - **inspects** a Split/Second save read-only and decodes what is inside: Season progress (episodes, events, results), career stats, garage paint and favourites, unlock flags, settings, controller bindings and the online block. Account credentials are always hidden, and the raw sections, readable strings and hex dump stay available under Advanced;
-- **edits progress** in place: an "Unlock everything" panel can complete the season (win all 72 events and unlock every episode), unlock every quick-play track and mode, and set the DLC/tutorial flags, which also unlocks the cars those gate. Only the edited values change; every other byte, including credentials and stats, is copied through. This is the one option that writes progress, and the meaning of the values it writes is inferred rather than proven (see below);
+- **edits progress** in place: an "Unlock everything" panel can complete the season (all 12 episodes, all 72 events, bonus and championship races) and unlock every car (career credits, championship points and the 16 DLC cars), plus the tutorial flags. Only the edited values change; every other byte, including credentials and stats, is copied through. The rule was verified in game: 3600 credits and "ALL VEHICLES UNLOCKED!" on the season screen. The quick-play flag block is not written because setting it crashed the retail game at profile load;
 - **renames** the profile stored in a save (same format out as in) and downloads it under the matching `_<hex>.sav` filename, so a save from one profile can be loaded as another;
 - **converts** saves between the retail (Steam) game and Split/Second: Revised, in both directions, and **repairs** Reloaded saves for retail.
 
@@ -14,7 +14,7 @@ This is an unofficial community project, not affiliated with or endorsed by Disn
 ## Scope
 
 - Supported: retail ⇄ Revised, and Reloaded → retail.
-- Also supported: **unlocking everything** in a save (season progress, quick-play tracks and modes, DLC/tutorial flags). The field layout it writes is confirmed, but the values a completed career uses are inferred from the samples and have not been validated in game yet; check the season and garage screens after loading one.
+- Also supported: **unlocking a save** — all 12 episodes, all 72 events (bonus and championship included) and every car, including the 16 DLC cars. The car thresholds, credit rewards and elite-car criteria come from the game's own career config and the result was verified in game ("ALL VEHICLES UNLOCKED!", 3600 credits).
 - Also supported: **repairing a "Reloaded" save** so it works with the Steam retail game (and from there Revised): `reloaded → retail`. Reloaded saves use the same container with a different key.
 - **Reloaded is never written.** `src/format/reloaded.ts` is decode-only, no conversion targets Reloaded, and a test checks both. (The cipher is a symmetric XOR, so this is a policy enforced by the code and its tests, not a cryptographic barrier.)
 - Tested in game: a retail save loaded in Revised 1.0.0 (Linux), a Revised-written save loaded in the Steam retail game (Proton), and a repaired Reloaded save loaded in the Steam retail game. The retail key held for saves from four profile names. The one Reloaded save seen was a fresh profile, so repairs of Reloaded saves with real progress are untested.

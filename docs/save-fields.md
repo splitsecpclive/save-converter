@@ -195,9 +195,47 @@ credentials — is copied through unchanged. A test asserts exactly that.
 
 | Option | Writes | Confidence |
 |---|---|---|
-| Complete the story | every `Event` `Time` to a positive time, `Position`/`Score` to `0`, `ShownUnlockedAnim` to true; every episode's `PlayOrder` to its index, `PlayedComingUpMovie` to true, `CurrentEpisode` to the last episode, and `mLastEventsFinishingPositions[0..4]` to `0` | layout Confirmed, values Guess |
-| Unlock quick play | `progFlags`, `newQuickPlayTracks`, `newQuickPlayGameModes` and every `playedGameModesStr` bool to true | layout Confirmed, flag meaning Guess |
-| Unlock extra cars | every `DLC` → `Unlock00..15` bool and every `Shown*TutorialVideo` bool to true, `HasPlayedTutorial` to true | layout Confirmed, individual meaning Guess |
+| Complete the story | every `Event` `Time` to a positive time with `Position`/`Score` `0`; every episode's `PlayOrder` and `PlayedComingUpMovie`; every episode's `RivalsWrecked` to `30`; the player's `championshipPoints` to `96` | layout Confirmed, values verified in game |
+| Unlock extra cars | every `DLC` → `Unlock00..15` bool and every `Shown*TutorialVideo` bool to true, `HasPlayedTutorial` to true | layout Confirmed, verified in game |
+
+Verified in the retail game: after this edit the Season screen shows **Total
+credits 3600**, every event at **1ST** (including the bonus and championship
+events) and the banner **“ALL VEHICLES UNLOCKED!”**.
+
+Stats, `CurrentEpisode`, `mLastEventsFinishingPositions` and
+`ShownUnlockedAnim` are deliberately left untouched: they are not needed for
+the unlock and the game rewrites them itself. The quick-play flag block is also
+not written — setting `progFlags`/`newQuickPlayTracks`/`newQuickPlayGameModes`/
+`playedGameModesStr` in one go made the retail game crash while reading the
+profile at boot, so it is left for a later investigation. It is not needed for
+the cars.
+
+## Cars, credits and unlocks
+
+The career rules live in the game data (`resident.ark`, the file whose XML
+defines the episodes). The parts that matter here:
+
+- **Initial cars:** `Musclecar_01`, `Supercar_04`, `Truck_03`.
+- **Basic cars:** unlocked by career credits — 100, 200, 300, 400, 500, 650,
+  800, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2400, 2600, 2800, 3000, 3300,
+  3600 (`Musclecar_09` last).
+- **Elite cars:** `Unique_02`, `Unique_01`, `Unique_03`, `Unique_04`, unlocked
+  by championship points 36, 64, 80 and 96 (the first also needs six finished
+  episodes).
+- **DLC cars:** the 16 cars in the config's DLC list correspond to the 16
+  `Unlock00..15` booleans.
+- **Credits per event:** 50 for 1st, then 40, 30, 25, 20, 15, 10, 5 for 2nd–8th.
+- **Episodes:** each of the 12 has four Qualifier events, one Extra event
+  (unlocked by that episode's `RivalsWrecked`: 20, 25 or 30) and one
+  Championship event (awarding championship points 8..1 instead of credits).
+
+A completed career therefore has 72 winning events × 50 = **3600 credits**,
+which is exactly the last basic-car threshold. That is why the story option also
+writes `PlayOrder`, `RivalsWrecked` and the player's championship points: without
+them the bonus/championship events stay locked and their credits and points do
+not count. The garage itself stores no per-car unlock flag — all 84 car nodes
+exist even on a fresh profile — so availability really is derived from these
+values.
 
 Two things are deliberately not written:
 

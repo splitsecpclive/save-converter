@@ -80,6 +80,13 @@ function winningTime(episode: number, event: number): number {
   return 95.5 + ((episode * 6 + event) % 12) * 1.25;
 }
 
+const EXTRA_RIVALS = 30; // highest RivalsWrecked UnlockCriteria among the 12 Extra events
+const ELITE_POINTS = 96; // highest ChampionshipPoints UnlockableEliteCars asks for
+
+function num(v: SaveValue | undefined): number | null {
+  return v && typeof v.value === 'number' ? v.value : null;
+}
+
 function completeStory(season: SaveNode | undefined, edits: Edits): void {
   if (!season) return;
   const episodes = children(season)
@@ -93,23 +100,32 @@ function completeStory(season: SaveNode | undefined, edits: Edits): void {
       if (index < 0) continue;
       edits.add(value(event, keyOf('Time')), 'float',
         winningTime(episodeNumber(episode), index), 'Event time');
-      // Position is 0-based: the one played event in the sample is 0 (first).
+      // The one genuinely played event in the samples stores 0/0 here while
+      // the older format uses -1 as its "not set" value, so 0 is the 1st place
+      // (0-based) the game itself writes.
       edits.add(value(event, keyOf('Position')), 'int', 0, 'Event position');
       edits.add(value(event, keyOf('Score')), 'int', 0, 'Event score');
-      edits.add(value(event, keyOf('ShownUnlockedAnim')), 'bool', true, 'Unlock animation');
     }
+    // Unlocking every episode in order is what the game's own trainer does;
+    // without it only the current episode's championship points count.
     edits.add(member(episode, 'PlayOrder'), 'int', order, 'Episode play order');
     edits.add(member(episode, 'PlayedComingUpMovie'), 'bool', true, 'Coming-up movie');
+    // The 5th event of each episode is an Extra event gated by that episode's
+    // RivalsWrecked count (20, 25 or 30).  Without it the event stays locked
+    // and its 50 credits never count towards the car thresholds.
+    const statsNode = children(episode).find((c) => c.name === 'Episode');
+    edits.add(statsNode ? value(statsNode, keyOf('RivalsWrecked')) : undefined,
+      'int', EXTRA_RIVALS, 'Episode rivals wrecked');
     order++;
   }
 
-  if (episodes.length) {
-    // Leave the pointer on the last episode: every episode is complete, so
-    // this is where a finished career would be.
-    edits.add(member(season, 'CurrentEpisode'), 'int', episodeNumber(episodes[episodes.length - 1]), 'Current episode');
-  }
-  for (let i = 0; i < 5; i++) {
-    edits.add(member(season, `mLastEventsFinishingPositions[${i}]`), 'int', 0, 'Recent finish');
+  // Elite cars need championship points (36/64/80/96); the player is row 0.
+  const championship = child(season, keyOf('championship'));
+  const leaderboard = championship ? child(championship, keyOf('leaderboard')) : undefined;
+  if (!leaderboard) return;
+  for (const row of children(leaderboard)) {
+    if (num(value(row, keyOf('playerIndex'))) !== 0) continue;
+    edits.add(value(row, keyOf('championshipPoints')), 'int', ELITE_POINTS, 'Championship points');
   }
 }
 

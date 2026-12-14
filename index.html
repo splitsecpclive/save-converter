@@ -45,10 +45,9 @@
   <form id="rename"><label>New profile name <input id="newname" type="text" maxlength="32" autocomplete="off" spellcheck="false"></label> <button type="submit">Rename profile</button> <span id="renamehint"></span></form>
   <fieldset id="editor">
     <legend>Unlock everything</legend>
-    <p class="muted">Writes a new copy of the save with the chosen progress set. Everything else (profile name, settings, controls, credentials) is copied through unchanged, so back up your save first. Cars unlock through season progress and the extra unlock flags, which is what these options set.</p>
-    <label><input type="checkbox" id="unlock-story" checked> Complete the story: win all 72 season events and unlock every episode</label>
-    <label><input type="checkbox" id="unlock-quickplay" checked> Unlock quick play: every track and game mode</label>
-    <label><input type="checkbox" id="unlock-extras" checked> Unlock extra cars: DLC flags, and tutorials marked as already seen</label>
+    <p class="muted">Writes a new copy of the save with the chosen progress set. Everything else (profile name, settings, controls, credentials) is copied through unchanged, so back up your save first. Cars unlock through career credits and championship points, which the story option sets, plus the 16 DLC flags.</p>
+    <label><input type="checkbox" id="unlock-story" checked> Complete the story: unlock all 12 episodes, win all 72 events (including bonus and championship races) and unlock every car</label>
+    <label><input type="checkbox" id="unlock-extras" checked> Unlock the 16 DLC cars and mark the tutorial videos as already seen</label>
     <div><button type="button" id="unlock">Download unlocked save</button> <span id="unlockhint" class="muted"></span></div>
   </fieldset>
 </div>

@@ -94,10 +94,10 @@ $<HTMLButtonElement>('unlock').onclick = () => {
   if (!current) return;
   const plan = {
     story: $<HTMLInputElement>('unlock-story').checked,
-    quickPlay: $<HTMLInputElement>('unlock-quickplay').checked,
+    quickPlay: false,
     extras: $<HTMLInputElement>('unlock-extras').checked,
   };
-  if (!plan.story && !plan.quickPlay && !plan.extras) {
+  if (!plan.story && !plan.extras) {
     hint.textContent = 'Choose at least one option.';
     return;
   }

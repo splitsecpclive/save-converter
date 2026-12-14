@@ -20,15 +20,23 @@ describe.skipIf(!existsSync(sample))('patch', () => {
     expect(events).toHaveLength(72);
     expect(events.every((e) => e.played)).toBe(true);
     expect(events.every((e) => e.position === 0)).toBe(true);
-    expect(events.every((e) => e.shownUnlockedAnim)).toBe(true);
     expect(save.season.completedEvents).toBe(72);
   });
 
-  it('marks every episode reached and leaves the pointer on the last one', () => {
+  it('unlocks every episode and the bonus events', () => {
     expect(save.season.episodes.map((e) => e.playOrder)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     expect(save.season.episodes.every((e) => e.playedComingUpMovie)).toBe(true);
-    expect(save.season.currentEpisode).toBe(11);
-    expect(save.season.lastPositions).toEqual([0, 0, 0, 0, 0]);
+    for (const episode of save.season.episodes) {
+      expect(episode.stats.find((s) => s.name === 'RivalsWrecked')?.value).toBe(30);
+    }
+    const player = save.season.championship.leaderboard.find((r) => r.playerIndex === 0);
+    expect(player?.points).toBe(96);
+    // Fields that are not part of the unlock recipe stay as the game left them.
+    const before = parseSave(original.payload);
+    expect(save.season.currentEpisode).toBe(before.season.currentEpisode);
+    expect(save.season.lastPositions).toEqual(before.season.lastPositions);
+    expect(save.season.episodes.flatMap((e) => e.events).map((e) => e.shownUnlockedAnim))
+      .toEqual(before.season.episodes.flatMap((e) => e.events).map((e) => e.shownUnlockedAnim));
   });
 
   it('unlocks quick play and the extras', () => {

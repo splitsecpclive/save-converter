@@ -34,11 +34,11 @@ describe.skipIf(!existsSync(sample))('page', () => {
     expect(document.getElementById('advanced')!.hidden).toBe(false);
 
     // The unlock editor is offered for the loaded save, with every option on.
-    for (const id of ['unlock-story', 'unlock-quickplay', 'unlock-extras']) {
+    for (const id of ['unlock-story', 'unlock-extras']) {
       expect((document.getElementById(id) as HTMLInputElement).checked).toBe(true);
     }
     // With nothing selected it refuses instead of writing a no-op save.
-    for (const id of ['unlock-story', 'unlock-quickplay', 'unlock-extras']) {
+    for (const id of ['unlock-story', 'unlock-extras']) {
       (document.getElementById(id) as HTMLInputElement).checked = false;
     }
     (document.getElementById('unlock') as HTMLButtonElement).click();
