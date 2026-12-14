@@ -31,10 +31,11 @@ describe.skipIf(!existsSync(progressive))('model', () => {
   it('reads season progress and episode results', () => {
     expect(save.season.episodes).toHaveLength(12);
     expect(save.season.totalEvents).toBe(72);
-    expect(save.season.completedEvents).toBe(1);
+    expect(save.season.completedEvents).toBe(72);
     expect(save.season.currentEpisode).toBe(0);
     const last = save.season.episodes[11];
-    expect(last.playedEvents).toBe(1);
+    expect(last.playedEvents).toBe(6);
+    expect(last.events.find((e) => e.time > 1)?.time).toBeCloseTo(105.1987, 3);
     const wrecked = last.stats.find((s) => s.name === 'RivalsWrecked')!;
     expect(wrecked.raw).toBe(65585);
     expect(wrecked.value).toBe(49);

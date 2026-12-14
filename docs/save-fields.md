@@ -99,7 +99,7 @@ Two readings remain Guess:
 | `Episode0..Episode11` | one node per episode | Confirmed |
 | `Event0..Event5` | one node per event | Confirmed |
 | `Position`, `Score` | event result; `-1` when not played | values Confirmed, meaning Guess |
-| `Time` | finishing time; `0.1` (newer) or `-1` (older) means "not played" | sentinel Confirmed |
+| `Time` | finishing time; `-1` means "not played", any positive value counts as played (`0.1` is what unlockers write as a 1st-place time) | Confirmed |
 | `ShownUnlockedAnim` | unlock animation already played | Confirmed |
 | `Episode` (child of an episode) | that episode's counters | Confirmed |
 | `PlayOrder` | order the episode was played in; `-1` when unplayed | Confirmed |
@@ -250,7 +250,8 @@ Two things are deliberately not written:
   about availability and only risk a bad-looking profile.
 
 `Position`/`Score` are written as `0` because the one genuinely played event in
-the samples stores `0`/`0`; `Time` only has to be positive and not the `0.1` /
-`-1` “not played” sentinel. A career that the game has written itself will
+the samples stores `0`/`0`; `Time` only has to be positive (`-1` means not
+played, while unlockers write `0.1` for a 1st-place time). A career that the
+game has written itself will
 overwrite all of these the next time it saves, so the result of the edit is
 best checked by loading it and looking at the season and garage screens.

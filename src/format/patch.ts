@@ -72,8 +72,8 @@ function eventNumber(n: SaveNode): number {
 }
 
 /**
- * Winning time for an event.  Any positive float means "played"; the sentinel
- * for an unplayed event is 0.1 (newer saves) or -1 (older ones).  The values
+ * Winning time for an event.  Any positive float means "played"; unplayed
+ * events are -1, and 0.1 is the instant-win time unlockers use.  The values
  * are only varied so the season screen does not show 72 identical times.
  */
 function winningTime(episode: number, event: number): number {

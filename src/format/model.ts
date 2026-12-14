@@ -241,9 +241,9 @@ function season(root: SaveNode): SeasonInfo {
         position: s32(num(value(ev, keyOf('Position')))) ?? 0,
         score: s32(num(value(ev, keyOf('Score')))) ?? 0,
         time,
-        // Unplayed events are stored as either 0.1 (newer builds) or -1
-        // (older builds); a real finishing time is positive.
-        played: time > 0 && Math.abs(time - 0.1) > 1e-4,
+        // Unplayed events are -1; any positive time counts as played.  Unlockers
+        // write 0.1 as a 1st-place time, so it must not be treated as a sentinel.
+        played: time > 0,
         shownUnlockedAnim: bool(value(ev, keyOf('ShownUnlockedAnim'))) ?? false,
       });
     }
