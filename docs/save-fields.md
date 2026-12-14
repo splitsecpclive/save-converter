@@ -154,6 +154,15 @@ All 84 car nodes now resolve to names: `Musclecar_01`..`Musclecar_16`,
 | `NumDisconnects` | disconnect counter | Confirmed |
 | `RVData` → `RVLogin`, `RVPassword` | account credentials | Confirmed; **always hidden by the page** |
 
+Every sample so far stores `RaceForm = 99` and `RaceFormGuide = 1`; the game's
+own race-form updates are not decoded enough to know the valid range, so the
+editor leaves existing values alone (a fresh save starts at 99/1). The
+`@splitsecpclive/save-format` library exposes `setOnlineRaceForm` for when the
+leaderboard starts assigning values. It can also set `RVLogin`/`RVPassword`
+(each at most 16 characters, the game's field limit and the server password
+length) or copy them from one save to another without returning them to the
+caller.
+
 ## TrackRecords, Decals
 
 `TrackRecords` has `Version` (float) and `LH0` (int, a hash-like value); the
@@ -188,7 +197,7 @@ shows what it could decode and how much it kept verbatim.
 ## Editing progress
 
 The page can write a new copy of the save with "Unlock everything" selected
-(`src/format/patch.ts`). Because every decoded value carries its offset, the
+(`patch.ts` in `@splitsecpclive/save-format`). Because every decoded value carries its offset, the
 edit overwrites those values in place: the payload keeps its length, and every
 other byte — settings, controls, stats, garage paints and the account
 credentials — is copied through unchanged. A test asserts exactly that.

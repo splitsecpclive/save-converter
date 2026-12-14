@@ -16,7 +16,7 @@ This is an unofficial community project, not affiliated with or endorsed by Disn
 - Supported: retail ⇄ Revised, and Reloaded → retail.
 - Also supported: **unlocking a save** — all 12 episodes, all 72 events (bonus and championship included) and every car, including the 16 DLC cars. The car thresholds, credit rewards and elite-car criteria come from the game's own career config and the result was verified in game ("ALL VEHICLES UNLOCKED!", 3600 credits).
 - Also supported: **repairing a "Reloaded" save** so it works with the Steam retail game (and from there Revised): `reloaded → retail`. Reloaded saves use the same container with a different key.
-- **Reloaded is never written.** `src/format/reloaded.ts` is decode-only, no conversion targets Reloaded, and a test checks both. (The cipher is a symmetric XOR, so this is a policy enforced by the code and its tests, not a cryptographic barrier.)
+- **Reloaded is never written.** The [`@splitsecpclive/save-format`](https://github.com/splitsecpclive/save-format) library keeps Reloaded decode-only, no conversion targets Reloaded, and a test checks both. (The cipher is a symmetric XOR, so this is a policy enforced by the code and its tests, not a cryptographic barrier.)
 - Tested in game: a retail save loaded in Revised 1.0.0 (Linux), a Revised-written save loaded in the Steam retail game (Proton), and a repaired Reloaded save loaded in the Steam retail game. The retail key held for saves from four profile names. The one Reloaded save seen was a fresh profile, so repairs of Reloaded saves with real progress are untested.
 
 ## Where saves live
@@ -40,12 +40,11 @@ pnpm run build   # tsc + vite build; dist/ is relative-path, host it anywhere
 pnpm run dev
 ```
 
-- `src/format/`: `cipher.ts` (the XOR), `retail.ts`, `revised.ts`, `reloaded.ts` (decode-only), `detect.ts`, `payload.ts` (decrypt/encrypt any variant), `container.ts` (tolerant section/scalar parser), `model.ts` (typed progress/stats/garage/controls view), `patch.ts` (in-place progress/unlock edits)
-- `src/data/names.ts`: generated hash → member name/type table (regenerate with `python scripts/extract_names.py`, which reads your own `SplitSecond.exe`; only names and hashes are written)
-- `src/render.ts`: the decoded cards; `src/inspect.ts`: strings and hex dump used by the Advanced panel
-- `src/convert.ts`: the table of allowed conversions
+- [`@splitsecpclive/save-format`](https://github.com/splitsecpclive/save-format): the save format, parser, converter and editor library, published to npm from its own repo. It contains the cipher/variant codecs, tolerant container parser, typed model, rename/profile and unlock/online edit helpers, the generated hash name table and the conversion table.
+- `src/main.ts` and `src/render.ts`: the browser page around the library (file input, decoded cards, download buttons).
+- `scripts/extract_names.py`: regenerates the hash → member name/type table in save-format from your own `SplitSecond.exe` (only names and hashes are written).
 - `research/`: scratch scripts used to work the format out. `research/samples/` holds personal saves and is not committed, and raw capture dumps (`save-log.jsonl`, `tree*.txt`) are regenerated rather than stored. `research/frida_save.py` is the Frida hook that logs the game's own serialiser calls while you save, which is how the field names and types in `docs/save-fields.md` were confirmed.
-- `tests/model.test.ts` checks the decoded fields against the sample saves; they skip when the saves are absent.
+- `tests/page.test.ts` exercises the page with a sample save; it skips when the sample is absent. The library tests live in save-format.
 
 ## Licence
 

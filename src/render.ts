@@ -2,8 +2,7 @@
  * DOM rendering for the decoded save.  Everything goes in through
  * `textContent`; no save data is ever interpreted as markup.
  */
-import type { ControlBinding, ParsedSave, Stat } from './format/model';
-import { keyLabel } from './format/model';
+import { keyLabel, type ControlBinding, type ParsedSave, type Stat } from '@splitsecpclive/save-format';
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K, className?: string, text?: string,

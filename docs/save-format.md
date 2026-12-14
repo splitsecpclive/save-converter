@@ -17,7 +17,7 @@ Files: `Documents/Disney Interactive Studios/Split Second/_<hex(profile name)>.s
 Stored once in the payload as `20 e5 a1 <u16 LE length> <ASCII name>` (offset 9710 in the three
 samples). It must match the filename `_<hex(name)>.sav`. The record is followed directly by the
 next one and no offset table was found, so the length can change; the converter renames by
-rewriting this field only (see `src/format/profile.ts`). Names of 7-10 characters are verified in
+rewriting this field only (see `src/profile.ts` in `@splitsecpclive/save-format`). Names of 7-10 characters are verified in
 the files; the 32-character limit is the converter's own, not the game's. **Not yet tested in game.**
 
 ## Variants
@@ -54,7 +54,8 @@ value := bool (u8) | int/float (u32) | double (u64) | string (u16 len + bytes)
   lists the decoded fields and which meanings are confirmed.
 - Scalars are solved by backtracking over a valid-name key set. Anything that
   does not fit is kept as a raw region instead of failing, so a save from a
-  newer build still decodes as far as possible. `src/format/container.ts` is
+  newer build still decodes as far as possible. `src/container.ts` in
+`@splitsecpclive/save-format` is
   the implementation.
 
 ## Unknown

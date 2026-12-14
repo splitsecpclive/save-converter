@@ -1,12 +1,10 @@
 import './style.css';
-import { detect, filenameForProfile, profileFromFilename } from './format/detect';
-import { decodeSave, encodePayload, outputVariant } from './format/payload';
-import { parseSave, type ParsedSave } from './format/model';
-import { applyUnlocks } from './format/patch';
+import {
+  actionsFor, applyUnlocks, convert, decodeSave, encodePayload, filenameForProfile, inspect,
+  outputVariant, parseSave, profileFromFilename, readProfileName, renameProfile, validateProfileName,
+  type ParsedSave,
+} from '@splitsecpclive/save-format';
 import { renderSave } from './render';
-import { inspect } from './inspect';
-import { actionsFor, convert } from './convert';
-import { readProfileName, renameProfile, validateProfileName } from './format/profile';
 
 let current: Uint8Array | null = null;
 let currentName = '';
