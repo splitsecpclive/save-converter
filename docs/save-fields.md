@@ -184,3 +184,35 @@ not stored anywhere in the save**, so only the id and raw record are shown.
 map body and any block the parser cannot place are kept as raw bytes and
 counted in the Advanced panel. The page never fails on an unknown save: it
 shows what it could decode and how much it kept verbatim.
+
+## Editing progress
+
+The page can write a new copy of the save with "Unlock everything" selected
+(`src/format/patch.ts`). Because every decoded value carries its offset, the
+edit overwrites those values in place: the payload keeps its length, and every
+other byte — settings, controls, stats, garage paints and the account
+credentials — is copied through unchanged. A test asserts exactly that.
+
+| Option | Writes | Confidence |
+|---|---|---|
+| Complete the story | every `Event` `Time` to a positive time, `Position`/`Score` to `0`, `ShownUnlockedAnim` to true; every episode's `PlayOrder` to its index, `PlayedComingUpMovie` to true, `CurrentEpisode` to the last episode, and `mLastEventsFinishingPositions[0..4]` to `0` | layout Confirmed, values Guess |
+| Unlock quick play | `progFlags`, `newQuickPlayTracks`, `newQuickPlayGameModes` and every `playedGameModesStr` bool to true | layout Confirmed, flag meaning Guess |
+| Unlock extra cars | every `DLC` → `Unlock00..15` bool and every `Shown*TutorialVideo` bool to true, `HasPlayedTutorial` to true | layout Confirmed, individual meaning Guess |
+
+Two things are deliberately not written:
+
+- **Cars have no per-car unlock flag in the save.** Every sample, fresh or
+  complete, contains the same 84 car nodes with only `PaletteIndex` varying, so
+  car availability has to come from season progress and the DLC flags. That is
+  why "unlock everything" is the way to unlock them, and why it is the setting
+  to verify in game.
+- **Stats are left alone.** `Total`/`Best`, episode counters and
+  `NumTakedownsTrigged` are display values with packing we have not fully
+  proven (`RivalsWrecked`, `DistanceDriven`); writing them would change nothing
+  about availability and only risk a bad-looking profile.
+
+`Position`/`Score` are written as `0` because the one genuinely played event in
+the samples stores `0`/`0`; `Time` only has to be positive and not the `0.1` /
+`-1` “not played” sentinel. A career that the game has written itself will
+overwrite all of these the next time it saves, so the result of the edit is
+best checked by loading it and looking at the season and garage screens.

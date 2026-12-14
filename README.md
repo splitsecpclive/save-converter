@@ -2,7 +2,8 @@
 
 A static web page that runs entirely in your browser (nothing is uploaded) and:
 
-- **inspects** a Split/Second save read-only and decodes what is inside: Season progress (episodes, events, results), career stats, garage paint and favourites, unlock flags, settings, controller bindings and the online block. Account credentials are always hidden, and the raw sections, readable strings and hex dump stay available under Advanced. The only edit the page offers is renaming the profile;
+- **inspects** a Split/Second save read-only and decodes what is inside: Season progress (episodes, events, results), career stats, garage paint and favourites, unlock flags, settings, controller bindings and the online block. Account credentials are always hidden, and the raw sections, readable strings and hex dump stay available under Advanced;
+- **edits progress** in place: an "Unlock everything" panel can complete the season (win all 72 events and unlock every episode), unlock every quick-play track and mode, and set the DLC/tutorial flags, which also unlocks the cars those gate. Only the edited values change; every other byte, including credentials and stats, is copied through. This is the one option that writes progress, and the meaning of the values it writes is inferred rather than proven (see below);
 - **renames** the profile stored in a save (same format out as in) and downloads it under the matching `_<hex>.sav` filename, so a save from one profile can be loaded as another;
 - **converts** saves between the retail (Steam) game and Split/Second: Revised, in both directions, and **repairs** Reloaded saves for retail.
 
@@ -13,6 +14,7 @@ This is an unofficial community project, not affiliated with or endorsed by Disn
 ## Scope
 
 - Supported: retail ⇄ Revised, and Reloaded → retail.
+- Also supported: **unlocking everything** in a save (season progress, quick-play tracks and modes, DLC/tutorial flags). The field layout it writes is confirmed, but the values a completed career uses are inferred from the samples and have not been validated in game yet; check the season and garage screens after loading one.
 - Also supported: **repairing a "Reloaded" save** so it works with the Steam retail game (and from there Revised): `reloaded → retail`. Reloaded saves use the same container with a different key.
 - **Reloaded is never written.** `src/format/reloaded.ts` is decode-only, no conversion targets Reloaded, and a test checks both. (The cipher is a symmetric XOR, so this is a policy enforced by the code and its tests, not a cryptographic barrier.)
 - Tested in game: a retail save loaded in Revised 1.0.0 (Linux), a Revised-written save loaded in the Steam retail game (Proton), and a repaired Reloaded save loaded in the Steam retail game. The retail key held for saves from four profile names. The one Reloaded save seen was a fresh profile, so repairs of Reloaded saves with real progress are untested.
@@ -38,7 +40,7 @@ pnpm run build   # tsc + vite build; dist/ is relative-path, host it anywhere
 pnpm run dev
 ```
 
-- `src/format/`: `cipher.ts` (the XOR), `retail.ts`, `revised.ts`, `reloaded.ts` (decode-only), `detect.ts`, `payload.ts` (decrypt any variant), `container.ts` (tolerant section/scalar parser), `model.ts` (typed progress/stats/garage/controls view)
+- `src/format/`: `cipher.ts` (the XOR), `retail.ts`, `revised.ts`, `reloaded.ts` (decode-only), `detect.ts`, `payload.ts` (decrypt/encrypt any variant), `container.ts` (tolerant section/scalar parser), `model.ts` (typed progress/stats/garage/controls view), `patch.ts` (in-place progress/unlock edits)
 - `src/data/names.ts`: generated hash → member name/type table (regenerate with `python scripts/extract_names.py`, which reads your own `SplitSecond.exe`; only names and hashes are written)
 - `src/render.ts`: the decoded cards; `src/inspect.ts`: strings and hex dump used by the Advanced panel
 - `src/convert.ts`: the table of allowed conversions

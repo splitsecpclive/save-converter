@@ -41,6 +41,12 @@ details{margin:.5rem 0}
 .preview-block{opacity:.65;margin-top:1rem;padding-top:.5rem;border-top:1px dashed rgba(255,255,255,.2);pointer-events:none}
 .preview-block p:first-child{margin-top:.5rem}
 #detected{margin-top:1rem}
+#editor{margin-top:1rem;padding:.5rem .75rem;border:1px solid rgba(255,255,255,.15);border-radius:.375rem}
+#editor legend{padding:0 .35rem;color:var(--orange-text);font-size:.9375rem}
+#editor label{display:block;margin:.3rem 0;font-size:.9375rem}
+#editor p{margin:.25rem 0 .5rem}
+#editor input[type=checkbox]{accent-color:var(--orange)}
+#unlockhint{color:rgba(222,226,230,.6)}
 [hidden]{display:none!important}
 
 h3{font-size:1.05rem;margin:0 0 .5rem}h4{font-size:.95rem;margin:.75rem 0 .3rem;color:var(--orange-text)}
