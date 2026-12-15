@@ -121,7 +121,7 @@ Two readings remain Guess:
 | `Version` | `1.04` in the samples | Confirmed |
 | `CurrentEpisode` | 0-based episode the profile is on | Confirmed |
 | `RaceDCB`, `ChopperDCB`, `NemesisDCB`, `TimeTrialDCB` | per-mode difficulty modifiers | floats, `0` on a fresh profile (verified); the "difficulty modifier" reading is a Guess |
-| `mLastEventsFinishingPositions[0..4]` | finishing positions of recent events | five slots; `-1` (`0xFFFFFFFF`) = none, as on a fresh profile (verified); slot 0 is the latest finishing place counted from 0 (verified: a second place in a Revised Quick Race was stored as `1`); the order of the older slots is not checked |
+| `mLastEventsFinishingPositions[0..4]` | finishing places of recent events, counted from 0 | five slots; `-1` (`0xFFFFFFFF`) = none, as on a fresh profile (verified). On a new Revised profile the first five season events filled slots 0 to 4 in the order played, not by event number. What a sixth result drops is not known (one earlier Quick Race on a used profile changed slot 0, so slot 0 is not reliably the newest) |
 | `progFlags` → `ESPF_UNLOCKED_QUICK_PLAY_TRACK`, `…_GAME_MODE` | quick-play unlock flags | names Confirmed, meaning Guess |
 | `newQuickPlayTracks` | one bool per track (19 named tracks) | names Confirmed, flag meaning Guess |
 | `newQuickPlayGameModes` | one bool per mode (25 named modes) | names Confirmed, flag meaning Guess |
@@ -144,7 +144,9 @@ all twelve) and a **16-bit** value, `0xFFFF` while unset. All 96 values of a fre
 are unset and the eight blocks are byte-identical. That is a value kind the member grammar
 does not list (a `u16`), found only here. A set value is the finishing place counted from 0, and the leaderboard
 adds `8 - value` points for it: matched for all eight players of one save with three events
-entered. The library exposes the table as `season.championship.table` and reads unset as `null`.
+entered, and again in live play: after the first championship round all eight table values were the
+places 0..7 and every leaderboard row held `8 - value` points. The library exposes the table as
+`season.championship.table` and reads unset as `null`.
 
 Episode stats (`PowerplaysTriggered`, `Crashes`, `RouteChangersTriggered`,
 `DistanceDriven`, `NearMisses`, `AirTime`, `RivalsWrecked`) are plain ints.
@@ -421,7 +423,8 @@ defines the episodes). The parts that matter here:
 - **Credits per event:** 50 for 1st, then 40, 30, 25, 20, 15, 10, 5 for 2nd–8th.
 - **Episodes:** each of the 12 has four Qualifier events, one Extra event
   (unlocked by that episode's `RivalsWrecked`: 20, 25 or 30) and one
-  Championship event (awarding championship points 8..1 instead of credits).
+  Championship event ("Elite Race" in game), which pays credits like any other event and also
+  awards championship points 8..1 (verified: a first place took the total from 150 to 200 credits).
 
 A completed career therefore has 72 winning events × 50 = **3600 credits**,
 which is exactly the last basic-car threshold. That is why the story option also
