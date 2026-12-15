@@ -417,8 +417,14 @@ the cars.
 No credits value and no car unlock flag changed in two won races, although the game awarded 50
 credits and later announced a new car. Both are derived from the results.
 
-Replaying a finished event keeps the best `Position` (a 2nd place left a 1st in place). `Time`
+Replaying a finished event keeps the best result: a worse one left `Position` alone, while a
+better one replaced `Position`, `Score` and the `RS` record (Survival 7th and `16805` became 1st
+and `108725`) and paid only the difference in credits (+40, from 10 to 50). Neither replay added
+to the recent finishing positions when the event was a Survival; a replayed race did. `Time`
 values of finished events also change between writes without those events being played.
+
+Career credits at the first four car unlocks seen in play were 100, 200, 300 and 400, as the
+thresholds below say.
 
 ## Cars, credits and unlocks
 
