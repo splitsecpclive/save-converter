@@ -4,6 +4,8 @@ import {
   outputVariant, parseSave, profileFromFilename, readProfileName, renameProfile, validateProfileName,
   type ParsedSave,
 } from '@splitsecpclive/save-format';
+import { readLayout, writeLayout } from './controls';
+import { keybindEditor } from './keybinds';
 import { renderSave } from './render';
 
 let current: Uint8Array | null = null;
@@ -16,6 +18,8 @@ function download(bytes: Uint8Array, name: string): void {
   a.download = name;
   a.click();
 }
+
+const keys = keybindEditor($('keybinds'), $('keyhint'));
 
 function advancedSummary(parsed: ParsedSave): string {
   const percent = (parsed.coverage * 100).toFixed(1);
@@ -32,6 +36,8 @@ async function handle(f: File) {
     $(id).replaceChildren();
   }
   $('unlockhint').textContent = '';
+  current = null;
+  keys.load(null);
   try {
     const bytes = new Uint8Array(await f.arrayBuffer());
     const decoded = decodeSave(bytes);
@@ -61,6 +67,10 @@ async function handle(f: File) {
 
     const parsed = parseSave(decoded.payload);
     renderSave($('cards'), parsed);
+    const layout = readLayout(decoded.payload);
+    keys.load(layout);
+    $('nobindings').hidden = !!layout;
+    $('keyactions').hidden = !layout;
 
     const info = inspect(bytes, 6, parsed.sensitive);
     $('advsummary').textContent = advancedSummary(parsed)
@@ -106,6 +116,20 @@ $<HTMLButtonElement>('unlock').onclick = () => {
     download(encodePayload(decoded.variant, result.payload), currentName);
     hint.textContent = `${result.edits.length} values changed`
       + (target === decoded.variant ? '.' : `; Reloaded has no encoder, so the save is written as ${target}.`);
+  } catch (e) {
+    hint.textContent = (e as Error).message;
+  }
+};
+
+$<HTMLButtonElement>('keys-download').onclick = () => {
+  const layout = keys.layout();
+  if (!current || !layout) return;
+  const hint = $('keyhint');
+  try {
+    const decoded = decodeSave(current);
+    download(encodePayload(decoded.variant, writeLayout(decoded.payload, layout)), currentName);
+    const target = outputVariant(decoded.variant);
+    hint.textContent = target === decoded.variant ? 'Saved.' : `Reloaded has no encoder, so the save is written as ${target}.`;
   } catch (e) {
     hint.textContent = (e as Error).message;
   }

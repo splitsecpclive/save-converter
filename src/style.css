@@ -47,6 +47,14 @@ details{margin:.5rem 0}
 #editor p{margin:.25rem 0 .5rem}
 #editor input[type=checkbox]{accent-color:var(--orange)}
 #unlockhint{color:rgba(222,226,230,.6)}
+#keyboard{margin-top:1rem;padding:.5rem .75rem;border:1px solid rgba(255,255,255,.15);border-radius:.375rem}
+#keyboard legend{padding:0 .35rem;color:var(--orange-text);font-size:.9375rem}
+table.keybinds button{margin:0 .25rem 0 0}
+button.key{min-width:7rem;padding:.15rem .5rem;background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.25)}
+button.key:hover{background:rgba(194,65,12,.3)}
+button.key.clash{border-color:#f66}
+button.clear{padding:.15rem .45rem;background:none;border-color:transparent;color:rgba(222,226,230,.5)}
+button.clear:hover{background:rgba(255,255,255,.1)}
 [hidden]{display:none!important}
 
 h3{font-size:1.05rem;margin:0 0 .5rem}h4{font-size:.95rem;margin:.75rem 0 .3rem;color:var(--orange-text)}

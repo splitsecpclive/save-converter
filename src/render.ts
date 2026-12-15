@@ -3,6 +3,7 @@
  * `textContent`; no save data is ever interpreted as markup.
  */
 import { keyLabel, type ControlBinding, type ParsedSave, type Stat } from '@splitsecpclive/save-format';
+import { actionName } from './controls';
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K, className?: string, text?: string,
@@ -208,7 +209,7 @@ function garageCard(host: HTMLElement, p: ParsedSave): void {
 function bindingRow(b: ControlBinding): HTMLElement {
   const tr = el('tr');
   tr.append(el('td', undefined, b.input === 0 ? '—' : keyLabel(b.input)));
-  tr.append(el('td', undefined, `#${b.action}`));
+  tr.append(el('td', undefined, actionName(b.action) ?? `#${b.action}`));
   tr.append(el('td', 'raw', `${b.input}, ${b.device}, ${b.type}, ${b.value}, ${b.action}`));
   return tr;
 }
@@ -237,7 +238,7 @@ function controlsCard(host: HTMLElement, p: ParsedSave): void {
     table.append(head);
     for (const b of config.bindings) table.append(bindingRow(b));
     det.append(table);
-    det.append(el('p', 'muted', 'Action numbers are the game’s internal ids; the save does not store their names.'));
+    det.append(el('p', 'muted', 'The save stores actions as numbers; those without a name here are menu actions.'));
     card.append(det);
   }
 }

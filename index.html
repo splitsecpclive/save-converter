@@ -50,6 +50,18 @@
     <label><input type="checkbox" id="unlock-extras" checked> Unlock the 16 DLC cars and mark the tutorial videos as already seen</label>
     <div><button type="button" id="unlock">Download unlocked save</button> <span id="unlockhint" class="muted"></span></div>
   </fieldset>
+  <fieldset id="keyboard">
+    <legend>Keyboard controls</legend>
+    <p class="muted">Click a key, then press the one you want. Keys go by their position on the keyboard, so any layout works. Joypad bindings and the rest of the save are left alone.</p>
+    <p id="nobindings" class="muted" hidden>This save has no bindings yet. Start the game, open Controls once, back out, and load the save again.</p>
+    <div id="keybinds"></div>
+    <div id="keyactions">
+      <button type="button" id="keys-download">Download save with these keys</button>
+      <button type="button" id="layout-remember">Remember my layout</button>
+      <button type="button" id="layout-apply">Use my layout</button>
+      <span id="keyhint" class="muted" role="status"></span>
+    </div>
+  </fieldset>
 </div>
 </section>
 <section id="placeholder" class="card preview" aria-label="Example of what is shown">
