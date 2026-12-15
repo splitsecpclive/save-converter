@@ -134,7 +134,7 @@ Two readings remain Guess:
 | `Episode` (child of an episode) | that episode's counters | Confirmed |
 | `PlayOrder` | order the episode was played in; `-1` when unplayed | Confirmed; fresh profile: `0` for Episode0, `-1` for the other eleven (verified) |
 | `PlayedComingUpMovie` | "coming up" movie already played | Confirmed; fresh profile: true for Episode0 only (verified) |
-| `championship` → `leaderboard`, `oldLeaderboard` | eight rows (nodes `index0`..`index7`) of `playerIndex` + `championshipPoints`; a fresh profile has `playerIndex` 0..7 and 0 points in both boards (verified) | keys Confirmed |
+| `championship` → `leaderboard`, `oldLeaderboard` | eight rows (nodes `index0`..`index7`) of `playerIndex` + `championshipPoints`; a fresh profile has `playerIndex` 0..7 and 0 points in both boards (verified). `leaderboard` is in standings order with points added up over rounds; `oldLeaderboard` holds the standings from before the latest scored round (verified over two rounds: the player had 8, then 15 after a 2nd place) | keys Confirmed |
 | `championshipTable` | eight `player0`..`player7` nodes, each one 72-byte block (decoded below) | layout verified on a fresh profile |
 
 **`championshipTable` block (new, verified layout).** Each `playerN` node holds 12 records of
@@ -426,6 +426,9 @@ values of finished events also change between writes without those events being 
 An Elite Race finished without qualifying ("did not qualify") stores the `Position`, `Time` and
 recent finishing position, and a better place replaces a worse one (8th, then 7th), but it pays no
 credits and writes nothing to the championship table or leaderboard.
+
+The second Elite Race filled column 2 of `championshipTable`, matching its episode node
+(`Episode2`) and not the order played.
 
 Career credits at the first four car unlocks seen in play were 100, 200, 300 and 400, as the
 thresholds below say.
