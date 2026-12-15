@@ -26,6 +26,9 @@ describe.skipIf(!existsSync(sample))('page', () => {
     }
     expect(cards).toContain('Musclecar_01');
     expect(cards).toContain('Controller Config A');
+    expect(cards).toContain('Keyboard 0 and Joypad 0');
+    expect(cards).toContain('Vehicle throttle');
+    expect(cards).toContain('Downtown Central');
 
     const btns = Array.from(document.querySelectorAll('#actions button')).map((b) => b.textContent);
     expect(btns).toEqual(['Convert to revised']);

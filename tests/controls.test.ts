@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { decodeSave, encodePayload, parseSave } from '@splitsecpclive/save-format';
-import { duplicateKeys, keyCodeFor, readLayout, writeLayout } from '../src/controls';
+import { duplicateKeys, joypadLabel, keyCodeFor, readLayout, writeLayout } from '../src/controls';
 
 describe('key codes', () => {
   it('matches what the game stores, by physical position', () => {
@@ -70,5 +70,14 @@ describe.skipIf(!existsSync(sample('retail_WentTheFox.sav')))('a retail save', (
 describe.skipIf(!existsSync(sample('revised_unbound.sav')))('a save the game has not written bindings to', () => {
   it('has no layout', () => {
     expect(readLayout(load('revised_unbound.sav').payload)).toBeNull();
+  });
+});
+
+describe('joypad names', () => {
+  it('names buttons from 1, axes by stick and the D-pad by direction', () => {
+    expect(joypadLabel({ device: 0, type: 0, value: 0 })).toBe('Button 1');
+    expect(joypadLabel({ device: 5, type: 1, value: 0 })).toBe('Z axis −');
+    expect(joypadLabel({ device: 128, type: 2, value: 270 })).toBe('D-pad left');
+    expect(joypadLabel({ device: 0, type: 3, value: 0 })).toBeNull();
   });
 });

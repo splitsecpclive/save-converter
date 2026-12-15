@@ -27,6 +27,20 @@ export const ACTIONS = [
 
 export const actionName = (id: number): string | undefined => ACTIONS.find((a) => a.id === id)?.name;
 
+const AXES = [
+  'Left stick right', 'Left stick left', 'Left stick down', 'Left stick up', 'Z axis +', 'Z axis −',
+  'Right stick right', 'Right stick left', 'Right stick down', 'Right stick up',
+];
+const HAT: Record<number, string> = { 360: 'up', 0: 'up', 90: 'right', 180: 'down', 270: 'left' };
+
+/** The joypad half of a binding record, named; null when there is no joypad input. */
+export function joypadLabel(b: { device: number; type: number; value: number }): string | null {
+  if (b.type === 0) return `Button ${b.device + 1}`;
+  if (b.type === 1) return AXES[b.device] ?? `Axis ${b.device}`;
+  if (b.type === 2) return `D-pad ${HAT[b.value] ?? `${b.value}°`}`;
+  return null;
+}
+
 /** Action id to virtual-key code; 0 means unbound. */
 export type KeyMap = Record<number, number>;
 /** One map per in-game page: Keyboard 0 and Keyboard 1. */
