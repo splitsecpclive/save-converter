@@ -361,7 +361,7 @@ function bestCard(host: HTMLElement, p: ParsedSave): void {
 }
 
 function decalsCard(host: HTMLElement, p: ParsedSave, payload: Uint8Array): void {
-  const earned = new Set(unlockedDecals(payload, p));
+  const earned = new Set(unlockedDecals(payload));
   const card = section(host, 'Decals');
   card.append(el('p', 'headline', `${earned.size} of ${DECALS.length} decals earned`));
   const chips = el('div', 'chips');

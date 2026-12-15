@@ -1,17 +1,17 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve(__dirname, '..');
-const sample = resolve(root, 'research/samples/story_pc.sav');
+import { story } from './saves';
 
-describe.skipIf(!existsSync(sample))('page for a played story save', () => {
+describe('page for a played story save', () => {
   it('shows the season, championship, best results and decals', async () => {
     document.body.innerHTML = readFileSync(resolve(root, 'index.html'), 'utf8').match(/<body>([\s\S]*)<\/body>/)![1].replace(/<script[\s\S]*?<\/script>/, '');
     await import('../src/main');
     const input = document.getElementById('file') as HTMLInputElement;
-    Object.defineProperty(input, 'files', { value: [new File([readFileSync(sample)], '_5043.sav')] });
+    Object.defineProperty(input, 'files', { value: [new File([new Uint8Array(story().build())], '_5043.sav')] });
     input.dispatchEvent(new Event('change'));
     await new Promise((r) => setTimeout(r, 200));
 

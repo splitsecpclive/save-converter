@@ -2,7 +2,7 @@
  * Plain helpers behind the season, championship, records and decals cards.
  * Everything here is pure so it can be tested without a page.
  */
-import { child, hashKey, keyOf, type ParsedSave } from '@splitsecpclive/save-format';
+import { hashKey, SaveBuilder } from '@splitsecpclive/save-format';
 
 /** `0` becomes "1st": the save counts places from 0. */
 export function place(position: number): string {
@@ -48,17 +48,7 @@ export function bestResults(records: { key: number; value: number }[]): BestResu
   return out;
 }
 
-const CONTROLS = keyOf('Controls');
-const DECAL_OFFSET = 28;
-
-/** Numbers (1..48) of the decals marked as earned in the save's `Controls` block. */
-export function unlockedDecals(payload: Uint8Array, parsed: ParsedSave): number[] {
-  const node = child(parsed.container.root, CONTROLS);
-  if (!node) return [];
-  const out: number[] = [];
-  for (let n = 1; n <= 48; n++) {
-    const at = node.offset + DECAL_OFFSET + n;
-    if (at < payload.length && payload[at] === 1) out.push(n);
-  }
-  return out;
+/** Numbers (1..48) of the decals marked as earned in the save. */
+export function unlockedDecals(payload: Uint8Array): number[] {
+  return SaveBuilder.fromPayload(payload).decals();
 }
