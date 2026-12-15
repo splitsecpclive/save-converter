@@ -421,7 +421,8 @@ Replaying a finished event keeps the best result: a worse one left `Position` al
 better one replaced `Position`, `Score` and the `RS` record (Survival 7th and `16805` became 1st
 and `108725`) and paid only the difference in credits (+40, from 10 to 50). A replayed race went into the recent
 finishing positions; neither Survival run did. `Time`
-values of finished events also change between writes without those events being played.
+values also change without the event being played: in every such case seen it was the event
+finished just before, rewritten in a later write, though not every finished event is rewritten.
 
 An Elite Race finished without qualifying ("did not qualify") stores the `Position`, `Time` and
 recent finishing position, and a better place replaces a worse one (8th, then 7th), but it pays no
