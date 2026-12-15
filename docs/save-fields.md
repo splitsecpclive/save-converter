@@ -423,6 +423,10 @@ and `108725`) and paid only the difference in credits (+40, from 10 to 50). A re
 finishing positions; neither Survival run did. `Time`
 values of finished events also change between writes without those events being played.
 
+An Elite Race finished without qualifying ("did not qualify") stores the `Position`, `Time` and
+recent finishing position, and a better place replaces a worse one (8th, then 7th), but it pays no
+credits and writes nothing to the championship table or leaderboard.
+
 Career credits at the first four car unlocks seen in play were 100, 200, 300 and 400, as the
 thresholds below say.
 
