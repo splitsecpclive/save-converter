@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { decodeSave, hashKey, parseSave } from '@splitsecpclive/save-format';
+import { hashKey, parseSave } from '@splitsecpclive/save-format';
 import { bestResults, hasPlace, place, raceTime, unlockedDecals } from '../src/results';
 import { DECALS } from '../src/decalnames';
+import { STORY_DECALS, story } from './saves';
 
 describe('places and times', () => {
   it('counts places from 0 and names them', () => {
@@ -41,16 +40,15 @@ describe('decals', () => {
   });
 });
 
-const story = resolve(__dirname, '..', 'research/samples/story_pc.sav');
 const load = () => {
-  const decoded = decodeSave(new Uint8Array(readFileSync(story)));
-  return { payload: decoded.payload, parsed: parseSave(decoded.payload) };
+  const payload = story().payload();
+  return { payload, parsed: parseSave(payload) };
 };
 
-describe.skipIf(!existsSync(story))('a played story save', () => {
+describe('a played story save', () => {
   it('lists the decals earned in play', () => {
-    const { payload, parsed } = load();
-    expect(unlockedDecals(payload, parsed)).toEqual([1, 2, 7, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 32, 35, 40]);
+    const { payload } = load();
+    expect(unlockedDecals(payload)).toEqual(STORY_DECALS);
   });
   it('has championship standings and best results', () => {
     const { parsed } = load();

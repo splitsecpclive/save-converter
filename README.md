@@ -38,7 +38,7 @@ Back up your saves before replacing one.
 
 ```sh
 pnpm install
-pnpm test        # vitest; tests that need saves read them from research/samples/ (gitignored) and skip if absent
+pnpm test        # vitest; saves are built in code with save-format's SaveBuilder (tests/saves.ts), so nothing needs personal files
 pnpm run build   # tsc + vite build; dist/ is relative-path, host it anywhere
 pnpm run dev
 ```

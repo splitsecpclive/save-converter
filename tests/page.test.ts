@@ -1,17 +1,16 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { story } from './saves';
 import { resolve } from 'node:path';
 
 const root = resolve(__dirname, '..');
-const sample = resolve(root, 'research/samples/retail_WentTheFox.sav');
-
-describe.skipIf(!existsSync(sample))('page', () => {
+describe('page', () => {
   it('shows variant, profile and decoded cards for a retail save', async () => {
     document.body.innerHTML = readFileSync(resolve(root, 'index.html'), 'utf8').match(/<body>([\s\S]*)<\/body>/)![1].replace(/<script[\s\S]*?<\/script>/, '');
     await import('../src/main');
     const input = document.getElementById('file') as HTMLInputElement;
-    const file = new File([readFileSync(sample)], '_57656e74546865466f78.sav');
+    const file = new File([new Uint8Array(story().build())], '_506c61796572.sav');
     Object.defineProperty(input, 'files', { value: [file] });
     input.dispatchEvent(new Event('change'));
     await new Promise((r) => setTimeout(r, 200));
