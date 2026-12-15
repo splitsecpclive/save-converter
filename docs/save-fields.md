@@ -121,7 +121,7 @@ Two readings remain Guess:
 | `Version` | `1.04` in the samples | Confirmed |
 | `CurrentEpisode` | 0-based episode the profile is on | Confirmed |
 | `RaceDCB`, `ChopperDCB`, `NemesisDCB`, `TimeTrialDCB` | per-mode difficulty modifiers | floats, `0` on a fresh profile (verified); the "difficulty modifier" reading is a Guess |
-| `mLastEventsFinishingPositions[0..4]` | finishing positions of recent events | five slots; `-1` (`0xFFFFFFFF`) = none, as on a fresh profile (verified); the "recent finishes" meaning is a Guess |
+| `mLastEventsFinishingPositions[0..4]` | finishing positions of recent events | five slots; `-1` (`0xFFFFFFFF`) = none, as on a fresh profile (verified); slot 0 is the latest finishing place counted from 0 (verified: a second place in a Revised Quick Race was stored as `1`); the order of the older slots is not checked |
 | `progFlags` → `ESPF_UNLOCKED_QUICK_PLAY_TRACK`, `…_GAME_MODE` | quick-play unlock flags | names Confirmed, meaning Guess |
 | `newQuickPlayTracks` | one bool per track (19 named tracks) | names Confirmed, flag meaning Guess |
 | `newQuickPlayGameModes` | one bool per mode (25 named modes) | names Confirmed, flag meaning Guess |
