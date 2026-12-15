@@ -4,6 +4,7 @@ A static web page that runs entirely in your browser (nothing is uploaded) and:
 
 - **inspects** a Split/Second save read-only and decodes what is inside: Season progress (episodes, events, results), career stats, garage paint and favourites, unlock flags, settings, controller bindings and the online block. Account credentials are always hidden, and the raw sections, readable strings and hex dump stay available under Advanced;
 - **edits progress** in place: an "Unlock everything" panel can complete the season (all 12 episodes, all 72 events, bonus and championship races) and unlock every car (career credits, championship points and the 16 DLC cars), plus the tutorial flags. Only the edited values change; every other byte, including credentials and stats, is copied through. The rule was verified in game: 3600 credits and "ALL VEHICLES UNLOCKED!" on the season screen. The quick-play flag block is not written because setting it crashed the retail game at profile load;
+- **rebinds keys**: a "Keyboard controls" panel edits the twelve driving actions for Keyboard 0 and Keyboard 1, and can remember your layout in the browser to apply it to another save. Only the key words change; joypad bindings and everything else are copied through. A save the game has not written bindings to yet (a new profile that never opened Controls) cannot be edited;
 - **renames** the profile stored in a save (same format out as in) and downloads it under the matching `_<hex>.sav` filename, so a save from one profile can be loaded as another;
 - **converts** saves between the retail (Steam) game and Split/Second: Revised, in both directions, and **repairs** Reloaded saves for retail.
 
@@ -41,7 +42,7 @@ pnpm run dev
 ```
 
 - [`@splitsecpclive/save-format`](https://github.com/splitsecpclive/save-format): the save format, parser, converter and editor library, published to npm from its own repo. It contains the cipher/variant codecs, tolerant container parser, typed model, rename/profile and unlock/online edit helpers, the generated hash name table and the conversion table.
-- `src/main.ts` and `src/render.ts`: the browser page around the library (file input, decoded cards, download buttons).
+- `src/main.ts` and `src/render.ts`: the browser page around the library (file input, decoded cards, download buttons). `src/controls.ts` reads and writes the keyboard bindings, `src/keybinds.ts` is their editor.
 - `scripts/extract_names.py`: regenerates the hash → member name/type table in save-format from your own `SplitSecond.exe` (only names and hashes are written).
 - `research/`: scratch scripts used to work the format out. `research/samples/` holds personal saves and is not committed, and raw capture dumps (`save-log.jsonl`, `tree*.txt`) are regenerated rather than stored. `research/frida_save.py` is the Frida hook that logs the game's own serialiser calls while you save, which is how the field names and types in `docs/save-fields.md` were confirmed.
 - `tests/page.test.ts` exercises the page with a sample save; it skips when the sample is absent. The library tests live in save-format.

@@ -2,7 +2,9 @@
  * DOM rendering for the decoded save.  Everything goes in through
  * `textContent`; no save data is ever interpreted as markup.
  */
-import { keyLabel, type ControlBinding, type ParsedSave, type Stat } from '@splitsecpclive/save-format';
+import { keyLabel, type ParsedSave, type Stat } from '@splitsecpclive/save-format';
+import { ACTIONS, joypadLabel } from './controls';
+import { trackName } from './tracks';
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K, className?: string, text?: string,
@@ -97,7 +99,11 @@ function progress(host: HTMLElement, p: ParsedSave): void {
     if (s.quickPlayTracks.length) {
       det.append(el('p', 'muted', 'Tracks (highlighted = flagged new)'));
       const chips = el('div', 'chips');
-      for (const t of s.quickPlayTracks) chips.append(el('span', t.flagged ? 'chip on' : 'chip', t.name));
+      for (const t of s.quickPlayTracks) {
+        const chip = el('span', t.flagged ? 'chip on' : 'chip', trackName(t.name));
+        chip.title = t.name;
+        chips.append(chip);
+      }
       det.append(chips);
     }
     if (s.quickPlayGameModes.length) {
@@ -205,39 +211,63 @@ function garageCard(host: HTMLElement, p: ParsedSave): void {
   card.append(row('Decal data', p.decals.hasPureSave === null ? 'absent' : `present, pure save = ${p.decals.hasPureSave ? 'yes' : 'no'}`));
 }
 
-function bindingRow(b: ControlBinding): HTMLElement {
-  const tr = el('tr');
-  tr.append(el('td', undefined, b.input === 0 ? '—' : keyLabel(b.input)));
-  tr.append(el('td', undefined, `#${b.action}`));
-  tr.append(el('td', 'raw', `${b.input}, ${b.device}, ${b.type}, ${b.value}, ${b.action}`));
-  return tr;
+interface Page {
+  title: string;
+  joypad: boolean;
+  /** Per action, in the game's order: name, key and joypad input. */
+  rows: [string, string, string][];
+}
+
+/**
+ * The stored binding sets as the pages of the game's Controls screen.  A set
+ * with joypad inputs holds Keyboard 0 and Joypad 0, one without is Keyboard 1;
+ * identical sets are shown once.
+ */
+function pages(configs: ParsedSave['controls']['configs']): Page[] {
+  const out: Page[] = [];
+  const seen = new Set<string>();
+  for (const config of configs) {
+    let joypad = false;
+    const rows: Page['rows'] = ACTIONS.map((action) => {
+      const b = config.bindings.find((x) => x.action === action.id);
+      const pad = b ? joypadLabel(b) : null;
+      if (pad) joypad = true;
+      return [action.name, b?.input ? keyLabel(b.input) : '—', pad ?? '—'];
+    });
+    const content = JSON.stringify(rows);
+    if (seen.has(content)) continue;
+    seen.add(content);
+    const title = joypad ? 'Keyboard 0 and Joypad 0' : 'Keyboard 1';
+    const copies = out.filter((p) => p.joypad === joypad).length;
+    out.push({ title: copies ? `${title} (copy ${copies + 1})` : title, joypad, rows });
+  }
+  return out.sort((a, b) => Number(b.joypad) - Number(a.joypad));
 }
 
 function controlsCard(host: HTMLElement, p: ParsedSave): void {
   const card = section(host, 'Controls');
-  const c = p.controls;
-  const parts: string[] = [];
-  if (c.controlsVersion !== null) parts.push(`format ${c.controlsVersion}`);
-  if (c.maxElements !== null) parts.push(`${c.maxElements} slots`);
-  if (c.controllersMap !== null) parts.push(`map ${c.controllersMap}`);
-  card.append(row('Control variation', p.settings.controlVariation ?? 'unknown'));
-  if (parts.length) card.append(row('Bindings data', parts.join(', ')));
+  card.append(row('Controller preset', p.settings.controlVariation ?? 'unknown'));
 
-  if (!c.configs.length) {
-    card.append(el('p', 'muted', 'No custom bindings are stored in this save (the game is using its defaults).'));
+  const list = pages(p.controls.configs);
+  if (!list.length) {
+    card.append(el('p', 'muted', 'No bindings are stored in this save yet: the game is using its defaults.'));
     return;
   }
-  card.append(el('p', undefined, `${c.configs.length} control maps stored, ${c.configs[0].bindings.length} bindings each.`));
-  for (const config of c.configs) {
+  for (const page of list) {
     const det = el('details');
-    det.append(el('summary', undefined, `Control map ${config.index + 1} (${config.bindings.length} bindings)`));
+    det.append(el('summary', undefined, page.title));
     const table = el('table', 'bindings');
     const head = el('tr');
-    head.append(el('th', undefined, 'Key'), el('th', undefined, 'Action'), el('th', undefined, 'Raw record'));
+    head.append(el('th', undefined, 'Action'), el('th', undefined, 'Key'));
+    if (page.joypad) head.append(el('th', undefined, 'Gamepad'));
     table.append(head);
-    for (const b of config.bindings) table.append(bindingRow(b));
+    for (const [action, key, pad] of page.rows) {
+      const tr = el('tr');
+      tr.append(el('td', undefined, action), el('td', undefined, key));
+      if (page.joypad) tr.append(el('td', undefined, pad));
+      table.append(tr);
+    }
     det.append(table);
-    det.append(el('p', 'muted', 'Action numbers are the game’s internal ids; the save does not store their names.'));
     card.append(det);
   }
 }
