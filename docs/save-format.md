@@ -58,7 +58,8 @@ value := bool (u8) | int/float (u32) | double (u64) | string (u16 len + bytes)
   and member of a fresh profile, and for the championship table's `episode0`..`episode9`, which the
   executable does not spell out (`hashKey` in `@splitsecpclive/save-format` computes it).
 - Not everything is the five value kinds: the championship table's blocks hold 16-bit values, and
-  `TrackRecords`, the takedown table and the controller data are fixed-size records. They are read
+  `TrackRecords`, the takedown table and the controller data are records of their own (those in
+  `TrackRecords` vary between 8 and 12 bytes). They are read
   by position (see `save-fields.md`), not by the member grammar. The game builds the table even when a save contains no text,
   so the same names recur in every profile.
 - The five samples nest identically (232 sections, every open paired with a
@@ -74,8 +75,8 @@ value := bool (u8) | int/float (u32) | double (u64) | string (u16 len + bytes)
 
 ## Unknown
 - Whether the retail key is the same for every profile (retail saves from four profile names decode with the one key: WentTheFox, DJDavid98 (two saves, 2023 and 2025) and AMXTest).
-- What a *set* `championshipTable` result and a *set* `TrackRecords` record mean: their layout is
-  decoded (`save-fields.md`), but a fresh profile holds only unset values, so only played saves can say.
+- What a *set* `TrackRecords` value means: the layout is decoded (`save-fields.md`), the units and
+  what an `LH` value identifies are not known.
 - The decal bitmap: a fresh profile has none (`HasPureSave` false), so its layout is unseen.
 - Names of the individual controller actions (only numeric ids are stored).
 - Some car-name hashes have no printable name in the executable.

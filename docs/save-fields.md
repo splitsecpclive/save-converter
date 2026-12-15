@@ -142,9 +142,9 @@ Two readings remain Guess:
 are not in the executable's strings, so the table cannot name them, but the hash matches
 all twelve) and a **16-bit** value, `0xFFFF` while unset. All 96 values of a fresh profile
 are unset and the eight blocks are byte-identical. That is a value kind the member grammar
-does not list (a `u16`), found only here. What a set value is (the player's points or finishing
-place in that episode's championship) is a Guess until a played save is decoded; the library
-exposes the table as `season.championship.table` and reads unset as `null`.
+does not list (a `u16`), found only here. A set value is the finishing place counted from 0, and the leaderboard
+adds `8 - value` points for it: matched for all eight players of one save with three events
+entered. The library exposes the table as `season.championship.table` and reads unset as `null`.
 
 Episode stats (`PowerplaysTriggered`, `Crashes`, `RouteChangersTriggered`,
 `DistanceDriven`, `NearMisses`, `AirTime`, `RivalsWrecked`) are plain ints.
@@ -204,14 +204,15 @@ caller.
 
 ## TrackRecords, Decals
 
-**`TrackRecords` (layout verified on a fresh profile).** `Version` (float, `1.08`), then
-**200 fixed records of 12 bytes**: a key and eight bytes (zero on a fresh profile, as two
-words or one 64-bit value; the width is not known). The keys are 200 distinct hashes, of which
-only five resolve to names in the executable (`LH0`, `RS0`, `LH2`, `LH4`, `RS8`, at record
-positions 0, 1, 4, 8 and 17: the `LH` records are four apart). The earlier reading of `LH0` as
-a "hash-like value" was the first record's key-plus-zero. The most likely reading is one
-record slot per track and mode holding a best time or lap, "LH" and "RS" being record kinds
-(Guess: nothing set here to confirm it). The library exposes them as `trackRecords.records`.
+**`TrackRecords` (layout verified on ten saves).** `Version` (float, `1.08`), then **200
+records**, each a key and one 32-bit word, followed in most cases by a zero word. The records
+alternate between an `LH` kind (even positions) and an `RS` kind (odd). `RS` records always have
+the zero word, so they take 12 bytes. `LH` records have it only while their value is zero: once
+set they take 8 bytes, so the block shrinks by 4 for each and cannot be read at a fixed stride.
+The keys are 200 distinct hashes, the same in every save, of which only five resolve to names in
+the executable (`LH0`, `RS0`, `LH2`, `LH4`, `RS8`, at positions 0, 1, 4, 8 and 17). Set `RS`
+values are often just below 99999999, which looks like an inverted score (Guess). What an `LH`
+value identifies is not known. The library exposes them as `trackRecords.records`.
 
 **`Decals`** has only `HasPureSave` (bool, `false` on a fresh profile) and no bitmap; the bitmap
 the earlier saves held appears once decals are made (Assumed). The `DecalAnchoviesPC` node of a
@@ -247,7 +248,7 @@ both in the first map (verified; the action numbering is not otherwise understoo
 the controller map body (45 180 bytes, the only region a fresh profile leaves raw besides
 the eight championship blocks), the decal bitmap and any block the parser cannot place
 are kept as raw bytes and counted in the Advanced panel. The championship blocks, the
-`TrackRecords` records and the takedown table are decoded from fixed layouts by position
+`TrackRecords` records and the takedown table are decoded by position
 (they stay in the payload byte for byte). The page never fails on an unknown save: it
 shows what it could decode and how much it kept verbatim.
 
