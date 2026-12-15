@@ -120,12 +120,12 @@ Two readings remain Guess:
 |---|---|---|
 | `Version` | `1.04` in the samples | Confirmed |
 | `CurrentEpisode` | 0-based episode the profile is on | Confirmed |
-| `RaceDCB`, `ChopperDCB`, `NemesisDCB`, `TimeTrialDCB` | per-mode difficulty modifiers | floats, `0` on a fresh profile (verified); the "difficulty modifier" reading is a Guess |
+| `RaceDCB`, `ChopperDCB`, `NemesisDCB`, `TimeTrialDCB` | per-mode difficulty modifiers | floats, `0` on a fresh profile (verified). In play `RaceDCB` rose with each win (0.03 after the first, 0.30 after eight results) and `TimeTrialDCB` went to 0.06 on the first Detonator win; restarting a won race and quitting took `RaceDCB` back down. "Difficulty modifier" is still a Guess |
 | `mLastEventsFinishingPositions[0..4]` | finishing places of the last five events, counted from 0 | five slots; `-1` (`0xFFFFFFFF`) = none, as on a fresh profile (verified). Newest first: a new result goes into slot 0, the others shift down and the oldest is dropped (verified in play: `[1,0,0,0,0]` became `[0,1,0,0,0]` after a win) |
-| `progFlags` → `ESPF_UNLOCKED_QUICK_PLAY_TRACK`, `…_GAME_MODE` | quick-play unlock flags | names Confirmed, meaning Guess |
-| `newQuickPlayTracks` | one bool per track (19 named tracks) | names Confirmed, flag meaning Guess |
-| `newQuickPlayGameModes` | one bool per mode (25 named modes) | names Confirmed, flag meaning Guess |
-| `playedGameModesStr` | `0PLAYER`, `1PLAYER`, … each with 25 lowercase mode bools | names Confirmed; "played" Confirmed by `quickrace=1` |
+| `progFlags` → `ESPF_UNLOCKED_QUICK_PLAY_TRACK`, `…_GAME_MODE` | a quick-play track / mode has been unlocked | Confirmed: set the first time the season unlocked one (Detonator, then the Airplane Graveyard track) |
+| `newQuickPlayTracks` | one bool per track (19 named tracks); set when the season unlocks it for quick play | Confirmed for setting (`GraveyardB`); when the game clears it is not seen |
+| `newQuickPlayGameModes` | one bool per mode (25 named modes); set when the season unlocks it for quick play | Confirmed for setting (`TimeTrial`); when the game clears it is not seen |
+| `playedGameModesStr` | `0PLAYER`, `1PLAYER`, … each with 25 lowercase mode bools | names Confirmed; "played" Confirmed: season events set `quickrace` (race), `elimination`, `champrace` (Elite Race) and `timetrial` (Detonator) |
 | `Episode0..Episode11` | one node per episode | Confirmed |
 | `Event0..Event5` | one node per event | Confirmed |
 | `Position`, `Score` | event result; `-1` (`0xFFFFFFFF`) when not played, as on every event of a fresh profile (verified) | values Confirmed, meaning Guess |
@@ -164,6 +164,13 @@ Mode names: `AISkillTests`, `CarCapture1`..`CarCapture4`, `ChampRace`,
 `LearningHazzards`, `LearningJustRecord`, `Nemesis`, `NemesisMulti`,
 `NemesisSplitScreen`, `QuickRace`, `TimeTrial`, `TimeTrialNoPowerplays`,
 `Tutorial`, `UnlockVid`.
+
+Menu names, where known. Tracks: `airport_test_03A` Airport Terminal, `docksA` Dry Docks, `docksB`
+Ferry Wharf, `docksC` Port Bridge, `DowntownA` Downtown Central, `DowntownB` Expressway,
+`DowntownC` Construction Site, `PowerplantA` Power Plant, `PowerplantB` Storm Drain, `GraveyardA`
+Canyon, `GraveyardB` Airplane Graveyard (the community server's lobby table). Modes: `TimeTrial` is
+Detonator and `ChampRace` the Elite Race. The `EpisodeN` nodes are not numbered in the order played:
+after episode 0 the game offers a choice, and "Big Rig Boom" is `Episode2`.
 
 ## Garage
 
