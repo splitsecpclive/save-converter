@@ -4,18 +4,27 @@ Files: `Documents/Disney Interactive Studios/Split Second/_<hex(profile name)>.s
 (Revised on Linux: `~/Documents/Disney Interactive Studios/Split Second/`).
 
 ## Common container (plaintext)
-- u32 `0x00030004` (version words), u32 magic `0xCDAB0DF0` at offset 4, a `Controller Config`
-  string inside, and `de ad dc ba` three times at the very end.
+- u32 `0x00030004` (version words, two u16: 4 and 3), u32 magic `0xCDAB0DF0` at offset 4, a
+  `Controller Config` string inside, and `de ad dc ba` three times at the very end. Those last three
+  words are not a separate trailer: they are the closing markers of `Root`, `Controls` and the inner
+  `Controls`, which close together because `Controls` is the last section (verified on a fresh
+  profile: `Root` spans the payload to its final byte, and the fourth word from the end is
+  controller data). A save whose last section is nested less deeply would not end in three markers;
+  `looksLikeContainer` in `@splitsecpclive/save-format` relies on the game's section order.
 - Padding bytes inside the records hold uninitialised data (only ~34% of the file is zero in
   both retail and Revised saves), so the same progress can differ byte for byte.
 - No checksum was found (CRC32/Adler/byte sum over several ranges); Revised accepted a converted
   retail save, which suggests the game doesn't verify one.
 - Size is not fixed: 57 544 bytes (retail sample), 57 638 (fresh Revised), 57 639 after Revised
-  re-saved the imported retail data.
+  re-saved the imported retail data. A fresh retail profile with an empty stored password is
+  57 543 bytes (verified, 2026-12-15).
 
 ## Profile name
 Stored once in the payload as `20 e5 a1 <u16 LE length> <ASCII name>` (offset 9710 in the three
-samples). It must match the filename `_<hex(name)>.sav`. The record is followed directly by the
+samples). Those three bytes are the end of the key of `Online/RVData/RVLogin` (`0xa1e520fc`), so the
+profile name **is** the saved online login, the member the credentials editor writes (verified on a
+fresh profile: `RVLogin` is the profile name, and renaming and setting the login are the same edit).
+It must match the filename `_<hex(name)>.sav`. The record is followed directly by the
 next one and no offset table was found, so the length can change; the converter renames by
 rewriting this field only (see `src/profile.ts` in `@splitsecpclive/save-format`). Names of 7-10 characters are verified in
 the files; the 32-character limit is the converter's own, not the game's. **Not yet tested in game.**
@@ -45,7 +54,12 @@ value := bool (u8) | int/float (u32) | double (u64) | string (u16 len + bytes)
 ```
 
 - `key` is `crc32(name) ^ 0xFFFFFFFF` (reflected CRC-32, init `0xFFFFFFFF`,
-  no final xor). The game builds the table even when a save contains no text,
+  no final xor), i.e. `~crc32(name)` against a standard CRC-32. Verified for every named section
+  and member of a fresh profile, and for the championship table's `episode0`..`episode9`, which the
+  executable does not spell out (`hashKey` in `@splitsecpclive/save-format` computes it).
+- Not everything is the five value kinds: the championship table's blocks hold 16-bit values, and
+  `TrackRecords`, the takedown table and the controller data are fixed-size records. They are read
+  by position (see `save-fields.md`), not by the member grammar. The game builds the table even when a save contains no text,
   so the same names recur in every profile.
 - The five samples nest identically (232 sections, every open paired with a
   close), but the value widths are not tagged: the parser has to know what
@@ -60,7 +74,9 @@ value := bool (u8) | int/float (u32) | double (u64) | string (u16 len + bytes)
 
 ## Unknown
 - Whether the retail key is the same for every profile (retail saves from four profile names decode with the one key: WentTheFox, DJDavid98 (two saves, 2023 and 2025) and AMXTest).
-- The `championshipTable`, `TrackRecords`, `QuickRace` and decal bitmaps: located and preserved, contents not decoded.
+- What a *set* `championshipTable` result and a *set* `TrackRecords` record mean: their layout is
+  decoded (`save-fields.md`), but a fresh profile holds only unset values, so only played saves can say.
+- The decal bitmap: a fresh profile has none (`HasPureSave` false), so its layout is unseen.
 - Names of the individual controller actions (only numeric ids are stored).
 - Some car-name hashes have no printable name in the executable.
 
