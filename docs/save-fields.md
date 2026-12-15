@@ -129,7 +129,7 @@ Two readings remain Guess:
 | `Episode0..Episode11` | one node per episode | Confirmed |
 | `Event0..Event5` | one node per event | Confirmed |
 | `Position`, `Score` | event result; `-1` (`0xFFFFFFFF`) when not played, as on every event of a fresh profile (verified) | values Confirmed, meaning Guess |
-| `Time` | finishing time; `-1` means "not played", any positive value counts as played (`0.1` is what unlockers write as a 1st-place time) | Confirmed |
+| `Time` | a time of the **latest** finished attempt, in seconds; `-1` means "not played", any positive value counts as played (`0.1` is what unlockers write) | Confirmed for "played". It is **not** the race time (a 4:06.75 two-lap race stored `130.32`); probably one lap, unconfirmed |
 | `ShownUnlockedAnim` | unlock animation already played | Confirmed; fresh profile: `true` for events 0-3 (the four Qualifiers) and `false` for 4-5 (Extra, Championship) in **every** episode, including locked ones (verified) |
 | `Episode` (child of an episode) | that episode's counters | Confirmed |
 | `PlayOrder` | order the episode was played in; `-1` when unplayed | Confirmed; fresh profile: `0` for Episode0, `-1` for the other eleven (verified) |
@@ -207,14 +207,17 @@ caller.
 ## TrackRecords, Decals
 
 **`TrackRecords` (layout verified on ten saves).** `Version` (float, `1.08`), then **200
-records**, each a key and one 32-bit word, followed in most cases by a zero word. The records
-alternate between an `LH` kind (even positions) and an `RS` kind (odd). `RS` records always have
-the zero word, so they take 12 bytes. `LH` records have it only while their value is zero: once
-set they take 8 bytes, so the block shrinks by 4 for each and cannot be read at a fixed stride.
-The keys are 200 distinct hashes, the same in every save, of which only five resolve to names in
-the executable (`LH0`, `RS0`, `LH2`, `LH4`, `RS8`, at positions 0, 1, 4, 8 and 17). Set `RS`
-values are often just below 99999999, which looks like an inverted score (Guess). What an `LH`
-value identifies is not known. The library exposes them as `trackRecords.records`.
+records**, each a key and one 32-bit word, followed in most cases by a zero word. The
+records alternate between an `LH` kind (even positions) and an `RS` kind (odd). `RS` records
+always have the zero word, so they take 12 bytes. `LH` records have it only while their
+value is zero: once set they take 8 bytes, so the block shrinks by 4 for each and cannot be
+read at a fixed stride. The keys are 200 distinct hashes, the same in every save, of which
+only five resolve to names in the executable (`LH0`, `RS0`, `LH2`, `LH4`, `RS8`, at
+positions 0, 1, 4, 8 and 17). A set `RS` value is **`100000000 - best time`, with the time
+in hundredths of a second** (so a faster time gives a bigger number), and it is the whole
+event's time: Confirmed against the game's 4:10.76, then 4:06.75 after an improvement, on a
+two-lap race, and 1:20.11 in Detonator. What an `LH` value holds is not known. The library
+exposes them as `trackRecords.records`.
 
 **`Decals`** has only `HasPureSave` (bool). The earned decals are not stored here: see below.
 
@@ -405,6 +408,9 @@ the cars.
 
 No credits value and no car unlock flag changed in two won races, although the game awarded 50
 credits and later announced a new car. Both are derived from the results.
+
+Replaying a finished event keeps the best `Position` (a 2nd place left a 1st in place) but
+overwrites `Time`. Restarting a finished event and then quitting also overwrote `Time`.
 
 ## Cars, credits and unlocks
 
