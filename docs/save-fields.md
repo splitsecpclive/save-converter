@@ -125,7 +125,7 @@ Two readings remain Guess:
 | `progFlags` → `ESPF_UNLOCKED_QUICK_PLAY_TRACK`, `…_GAME_MODE` | a quick-play track / mode has been unlocked | Confirmed: set the first time the season unlocked one (Detonator, then the Airplane Graveyard track) |
 | `newQuickPlayTracks` | one bool per track (19 named tracks); set when the season unlocks it for quick play | Confirmed for setting (`GraveyardB`); when the game clears it is not seen |
 | `newQuickPlayGameModes` | one bool per mode (25 named modes); set when the season unlocks it for quick play | Confirmed for setting (`TimeTrial`); when the game clears it is not seen |
-| `playedGameModesStr` | `0PLAYER`, `1PLAYER`, … each with 25 lowercase mode bools | names Confirmed; "played" Confirmed: season events set `quickrace` (race), `elimination`, `champrace` (Elite Race) and `timetrial` (Detonator), `nemesis` (Survival) and `helicoptersurvival` (Air Strike) |
+| `playedGameModesStr` | `0PLAYER`, `1PLAYER`, … each with 25 lowercase mode bools | names Confirmed; "played" Confirmed: season events set `quickrace` (race), `elimination`, `champrace` (Elite Race) and `timetrial` (Detonator), `nemesis` (Survival) and `helicoptersurvival` (Air Strike) and `helicopterrevenge` (Air Revenge) |
 | `Episode0..Episode11` | one node per episode | Confirmed |
 | `Event0..Event5` | one node per event | Confirmed |
 | `Position`, `Score` | event result; `-1` (`0xFFFFFFFF`) when not played, as on every event of a fresh profile (verified). `Position` is the place counted from 0 (a 7th place stored `6`); `Score` is the points in a Survival or Air Strike event (`16805`, `29100`) and `0` in races | Confirmed |
@@ -169,7 +169,7 @@ Menu names, where known. Tracks: `airport_test_03A` Airport Terminal, `docksA` D
 Ferry Wharf, `docksC` Port Bridge, `DowntownA` Downtown Central, `DowntownB` Expressway,
 `DowntownC` Construction Site, `PowerplantA` Power Plant, `PowerplantB` Storm Drain, `GraveyardA`
 Canyon, `GraveyardB` Airplane Graveyard (the community server's lobby table). Modes: `TimeTrial` is
-Detonator, `Nemesis` Survival, `HelicopterSurvival` Air Strike and `ChampRace` the Elite Race. The `EpisodeN` nodes are not numbered in the order played:
+Detonator, `Nemesis` Survival, `HelicopterSurvival` Air Strike, `HelicopterRevenge` Air Revenge and `ChampRace` the Elite Race. The `EpisodeN` nodes are not numbered in the order played:
 after episode 0 the game offers a choice, and "Big Rig Boom" is `Episode2`.
 
 ## Garage
@@ -223,8 +223,9 @@ only five resolve to names in the executable (`LH0`, `RS0`, `LH2`, `LH4`, `RS8`,
 positions 0, 1, 4, 8 and 17). A set `RS` value is **`100000000 - best time`, with the time
 in hundredths of a second** (so a faster time gives a bigger number), and it is the whole
 event's time: Confirmed against the game's 4:10.76, then 4:06.75 after an improvement, on a
-two-lap race, and 1:20.11 in Detonator. For a points event (Survival,
-Air Strike) the `RS` value is the best score itself. What an `LH` value holds is not known. The library exposes them
+two-lap race, and 1:20.11 in Detonator. For a points event (Survival, Air Strike) the `RS` value is the best score itself; Air Revenge is
+scored on time, so its `RS` value follows the time rule (a 1:47.00 run stored 99989300, verified in
+Quick Play). What an `LH` value holds is not known. The library exposes them
 as `trackRecords.records`.
 
 **`Decals`** has only `HasPureSave` (bool). The earned decals are not stored here: see below.
