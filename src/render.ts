@@ -4,6 +4,8 @@
  */
 import { keyLabel, type ParsedSave, type Stat } from '@splitsecpclive/save-format';
 import { ACTIONS, joypadLabel } from './controls';
+import { DECALS } from './decalnames';
+import { bestResults, hasPlace, place, unlockedDecals } from './results';
 import { trackName } from './tracks';
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -90,7 +92,6 @@ function progress(host: HTMLElement, p: ParsedSave): void {
   quick.append(row('Quick play modes', `${num(s.quickPlayGameModes.length)} (${num(flaggedModes)} flagged new)`));
   const flags = s.progFlags.map((f) => `${human(f.name)}=${f.value ? 'yes' : 'no'}`).join(', ');
   if (flags) quick.append(row('Progress flags', flags));
-  quick.append(row('Championship table', `${num(s.championship.tableBytes)} bytes (not decoded)`));
   card.append(quick);
 
   if (s.quickPlayTracks.length || s.quickPlayGameModes.length) {
@@ -285,9 +286,102 @@ function onlineCard(host: HTMLElement, p: ParsedSave): void {
   card.append(el('p', 'muted', 'Credentials in the save are never shown or included in anything you copy from this page.'));
 }
 
-export function renderSave(host: HTMLElement, p: ParsedSave): void {
+function table(headers: string[], rows: string[][]): HTMLElement {
+  const wrap = el('div', 'scroll');
+  const t = el('table', 'bindings');
+  wrap.append(t);
+  const head = el('tr');
+  for (const h of headers) head.append(el('th', undefined, h));
+  t.append(head);
+  for (const r of rows) {
+    const tr = el('tr');
+    for (const c of r) tr.append(el('td', undefined, c));
+    t.append(tr);
+  }
+  return wrap;
+}
+
+const driver = (player: number): string => (player === 0 ? 'You' : `Rival ${player}`);
+
+function resultsCard(host: HTMLElement, p: ParsedSave): void {
+  const s = p.season;
+  const card = section(host, 'Season results');
+  const rows: string[][] = [];
+  for (const e of s.episodes) {
+    if (!e.events.some((x) => x.played || hasPlace(x.position))) continue;
+    const cells = e.events.map((x) => {
+      if (!hasPlace(x.position)) return x.played ? 'played' : '—';
+      return x.score > 0 ? `${place(x.position)} · ${x.score.toLocaleString('en-US')} pts` : place(x.position);
+    });
+    const order = e.playOrder >= 0 && e.playOrder < 100 ? `${e.playOrder + 1}` : '—';
+    rows.push([`Episode ${e.index + 1}`, order, ...cells.slice(0, 5), cells[5] ?? '—']);
+  }
+  if (rows.length) {
+    card.append(table(['Episode', 'Played as', 'Event 1', 'Event 2', 'Event 3', 'Event 4', 'Event 5', 'Elite Race'], rows));
+    card.append(el('p', 'muted',
+      'The place in each event is the best one so far. Points events show the best score. The sixth event of an episode is its Elite Race.'));
+  } else {
+    card.append(el('p', 'muted', 'No season events have a result yet.'));
+  }
+  const facts = el('div', 'facts');
+  const recent = s.lastPositions.filter(hasPlace).map(place);
+  facts.append(row('Recent finishing places', recent.length ? `${recent.join(', ')} (newest first)` : '—'));
+  facts.append(row('Difficulty modifiers',
+    `race ${s.dcb.race.toFixed(2)}, air strike and revenge ${s.dcb.chopper.toFixed(2)}, survival ${s.dcb.nemesis.toFixed(2)}, detonator ${s.dcb.timeTrial.toFixed(2)}`, true));
+  card.append(facts);
+}
+
+function championshipCard(host: HTMLElement, p: ParsedSave): void {
+  const c = p.season.championship;
+  const standings = [...c.leaderboard].sort((a, b) => b.points - a.points);
+  const tableRows = c.table.length ? Array.from({ length: 12 }, (_, i) => i).filter((i) => c.table.some((r) => r.episodes[i] !== null)) : [];
+  if (!standings.some((r) => r.points) && !tableRows.length) return;
+  const card = section(host, 'Championship');
+  const before = new Map(c.oldLeaderboard.map((r) => [r.playerIndex, r.points]));
+  card.append(table(['Standing', 'Driver', 'Points', 'Before the last round'],
+    standings.map((r, i) => [String(i + 1), driver(r.playerIndex), String(r.points), String(before.get(r.playerIndex) ?? '—')])));
+  if (tableRows.length) {
+    const byPlayer = [...c.table].sort((a, b) => a.player - b.player);
+    card.append(el('p', 'muted', 'Places in each Elite Race'));
+    card.append(table(['Episode', ...byPlayer.map((r) => driver(r.player))],
+      tableRows.map((i) => [`Episode ${i + 1}`, ...byPlayer.map((r) => (r.episodes[i] === null ? '—' : place(r.episodes[i] as number)))])));
+  }
+  card.append(el('p', 'muted',
+    'A round gives 8 points for 1st down to 1 point for 8th. Only the top three of an Elite Race qualify: lower places are kept as a result but score nothing and pay no credits.'));
+}
+
+function bestCard(host: HTMLElement, p: ParsedSave): void {
+  const results = bestResults(p.trackRecords.records);
+  if (!results.length) return;
+  const card = section(host, 'Best results');
+  card.append(table(['Record', 'Best', 'Kind', 'Track and mode id'],
+    results.map((r) => [`#${r.slot + 1}`, r.text, r.kind, String(r.id)])));
+  card.append(el('p', 'muted',
+    'The game files each best result under an id for its track and mode. The ids are shown as they are because their names are not known yet.'));
+}
+
+function decalsCard(host: HTMLElement, p: ParsedSave, payload: Uint8Array): void {
+  const earned = new Set(unlockedDecals(payload, p));
+  const card = section(host, 'Decals');
+  card.append(el('p', 'headline', `${earned.size} of ${DECALS.length} decals earned`));
+  const chips = el('div', 'chips');
+  DECALS.forEach((d, i) => {
+    const chip = el('span', earned.has(i + 1) ? 'chip on' : 'chip', d.name);
+    chip.title = d.condition;
+    chips.append(chip);
+  });
+  card.append(chips);
+  card.append(el('p', 'muted',
+    'Hover a decal for how it is earned. "Have We Met Before?" is for players who have played Pure, and "Completionist" needs every other decal.'));
+}
+
+export function renderSave(host: HTMLElement, p: ParsedSave, payload: Uint8Array): void {
   host.replaceChildren();
   progress(host, p);
+  resultsCard(host, p);
+  championshipCard(host, p);
+  bestCard(host, p);
+  decalsCard(host, p, payload);
   statsCard(host, p);
   garageCard(host, p);
   controlsCard(host, p);

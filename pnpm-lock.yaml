@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@splitsecpclive/save-format':
-        specifier: ^1.0.0
-        version: 1.0.0
+        specifier: ^1.1.0
+        version: 1.1.0
     devDependencies:
       '@fontsource/instrument-sans':
         specifier: 5.3.0
@@ -476,8 +476,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@splitsecpclive/save-format@1.0.0':
-    resolution: {integrity: sha512-8D67ne8DqdhVqiQ0KmenRjE0Y2hBMNcgwFj/LFFrZKy9S3V0luaQ/p892Rcy2FM5Mf4NYmyVJHiJ70+taQjQHg==}
+  '@splitsecpclive/save-format@1.1.0':
+    resolution: {integrity: sha512-eaP/35DLyQD3CEWsbfAdjy5ZJNS7sfHmWIEHAKSMq+SyBhX5TEG8R+kAHfFiYNt9XviNKu7ZkC6iivkoTErzhw==}
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
@@ -1028,7 +1028,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.68.8':
     optional: true
 
-  '@splitsecpclive/save-format@1.0.0': {}
+  '@splitsecpclive/save-format@1.1.0': {}
 
   '@types/estree@1.0.11': {}
 

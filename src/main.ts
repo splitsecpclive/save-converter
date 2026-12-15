@@ -66,7 +66,7 @@ async function handle(f: File) {
     }
 
     const parsed = parseSave(decoded.payload);
-    renderSave($('cards'), parsed);
+    renderSave($('cards'), parsed, decoded.payload);
     const layout = readLayout(decoded.payload);
     keys.load(layout);
     $('nobindings').hidden = !!layout;

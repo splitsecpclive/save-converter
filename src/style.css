@@ -86,3 +86,5 @@ table.bindings th{color:var(--orange-text);font-weight:500}
 .episode.done{border-color:rgba(234,88,12,.55);background:rgba(194,65,12,.12)}
 .episode.done .episode-name{color:var(--orange-text)}
 .star{color:rgba(255,255,255,.22)}
+
+.scroll{overflow-x:auto}

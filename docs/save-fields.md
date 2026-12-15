@@ -225,7 +225,11 @@ in hundredths of a second** (so a faster time gives a bigger number), and it is 
 event's time: Confirmed against the game's 4:10.76, then 4:06.75 after an improvement, on a
 two-lap race, and 1:20.11 in Detonator. For a points event (Survival, Air Strike) the `RS` value is the best score itself; Air Revenge is
 scored on time, so its `RS` value follows the time rule (a 1:47.00 run stored 99989300, verified in
-Quick Play). What an `LH` value holds is not known. The library exposes them
+Quick Play). Records come in pairs, `RS<n>` (the best result) and `LH<n>` (`n` from 0), and a pair is
+filled in the order results are first set, so the slot does not name a track. The `LH` value is
+the same for the same track and mode in different profiles (two profiles held the same two values
+in swapped slots), so it is most likely an id of the track and mode; it is not a hash of the track
+or mode names we tried, so the ids stay unnamed. The library exposes them
 as `trackRecords.records`.
 
 **`Decals`** has only `HasPureSave` (bool). The earned decals are not stored here: see below.

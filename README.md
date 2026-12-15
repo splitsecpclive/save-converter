@@ -20,6 +20,8 @@ This is an unofficial community project, not affiliated with or endorsed by Disn
 - **Reloaded is never written.** The [`@splitsecpclive/save-format`](https://github.com/splitsecpclive/save-format) library keeps Reloaded decode-only, no conversion targets Reloaded, and a test checks both. (The cipher is a symmetric XOR, so this is a policy enforced by the code and its tests, not a cryptographic barrier.)
 - Tested in game: a retail save loaded in Revised 1.0.0 (Linux), a Revised-written save loaded in the Steam retail game (Proton), and a repaired Reloaded save loaded in the Steam retail game. The retail key held for saves from four profile names. The one Reloaded save seen was a fresh profile, so repairs of Reloaded saves with real progress are untested.
 
+- Also shown: what a played profile has done, read from a loaded save: the result of every season event (with Survival and Air points), the championship standings and the places in each Elite Race, the best time or score of each track and mode, and the decals earned (all 48, with how each is earned). What the game stores is written up in [docs/save-fields.md](docs/save-fields.md).
+
 ## Where saves live
 
 The file is called `_<hex of the profile name>.sav` (profile `WentTheFox` is `_57656e74546865466f78.sav`). Convert it, then put the result in the other game's folder under the same name.
