@@ -140,4 +140,9 @@ input.onchange = () => input.files?.[0] && handle(input.files[0]);
 const drop = $('drop');
 drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
-drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); e.dataTransfer?.files[0] && handle(e.dataTransfer.files[0]); };
+drop.ondrop = (e) => {
+  e.preventDefault();
+  drop.classList.remove('over');
+  const file = e.dataTransfer?.files[0];
+  if (file) handle(file);
+};
