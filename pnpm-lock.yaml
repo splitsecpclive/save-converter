@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@splitsecpclive/save-format':
-        specifier: ^1.0.0
-        version: 1.0.0
+        specifier: ^1.1.0
+        version: 1.1.0
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -565,8 +565,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@splitsecpclive/save-format@1.0.0':
-    resolution: {integrity: sha512-8D67ne8DqdhVqiQ0KmenRjE0Y2hBMNcgwFj/LFFrZKy9S3V0luaQ/p892Rcy2FM5Mf4NYmyVJHiJ70+taQjQHg==}
+  '@splitsecpclive/save-format@1.1.0':
+    resolution: {integrity: sha512-eaP/35DLyQD3CEWsbfAdjy5ZJNS7sfHmWIEHAKSMq+SyBhX5TEG8R+kAHfFiYNt9XviNKu7ZkC6iivkoTErzhw==}
 
   '@types/esrecurse@4.3.1':
     resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
@@ -1500,7 +1500,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.68.8':
     optional: true
 
-  '@splitsecpclive/save-format@1.0.0': {}
+  '@splitsecpclive/save-format@1.1.0': {}
 
   '@types/esrecurse@4.3.1': {}
 
