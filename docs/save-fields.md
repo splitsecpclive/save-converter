@@ -236,8 +236,10 @@ The unlocked decals are in **`Controls` → `DecalAnchoviesPC` → `Unlocked`**,
 one byte per decal. Byte `N` is decal `N` of the in-game viewer (1-based, 1..48), `1` once earned;
 byte 0 is unused. Confirmed: after the first race exactly the five bytes of the five decals shown
 as unlocked were set, and setting bytes 1..48 by hand unlocked 46 of them in game. The other two
-are not driven by the array: 47 is for *Pure* players (presumably `Decals` → `HasPureSave`,
-untested) and 48 needs every decal.
+are not driven by the array: 47 ("Have We Met Before?") says it is awarded to players who have played
+*Pure*, the earlier game by the same studio, so `Decals` → `HasPureSave` most likely records that the
+game found a Pure save on the machine, not anything earned in this one (untested), and 48 needs every
+decal.
 
 A decal is stored when earned, not recomputed from stats on load.
 
