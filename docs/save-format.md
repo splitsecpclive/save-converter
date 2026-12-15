@@ -77,7 +77,7 @@ value := bool (u8) | int/float (u32) | double (u64) | string (u16 len + bytes)
 - Whether the retail key is the same for every profile (retail saves from four profile names decode with the one key: WentTheFox, DJDavid98 (two saves, 2023 and 2025) and AMXTest).
 - What a *set* `TrackRecords` value means: the layout is decoded (`save-fields.md`), the units and
   what an `LH` value identifies are not known.
-- The decal bitmap: a fresh profile has none (`HasPureSave` false), so its layout is unseen.
-- Names of the individual controller actions (only numeric ids are stored).
+- What the third controller block Revised writes is for, and whether block order can be told
+  from anything but the blocks' contents (`save-fields.md`, Controls).
 - Some car-name hashes have no printable name in the executable.
 

@@ -214,9 +214,69 @@ the executable (`LH0`, `RS0`, `LH2`, `LH4`, `RS8`, at positions 0, 1, 4, 8 and 1
 values are often just below 99999999, which looks like an inverted score (Guess). What an `LH`
 value identifies is not known. The library exposes them as `trackRecords.records`.
 
-**`Decals`** has only `HasPureSave` (bool, `false` on a fresh profile) and no bitmap; the bitmap
-the earlier saves held appears once decals are made (Assumed). The `DecalAnchoviesPC` node of a
-fresh profile is empty and sits inside `Controls`, not `Decals`.
+**`Decals`** has only `HasPureSave` (bool). The earned decals are not stored here: see below.
+
+## Decals
+
+The unlocked decals are in **`Controls` → `DecalAnchoviesPC` → `Unlocked`**, a 100-byte array with
+one byte per decal. Byte `N` is decal `N` of the in-game viewer (1-based, 1..48), `1` once earned;
+byte 0 is unused. Confirmed: after the first race exactly the five bytes of the five decals shown
+as unlocked were set, and setting bytes 1..48 by hand unlocked 46 of them in game. The other two
+are not driven by the array: 47 is for *Pure* players (presumably `Decals` → `HasPureSave`,
+untested) and 48 needs every decal.
+
+A decal is stored when earned, not recomputed from stats on load.
+
+| # | Name | Condition as shown in game |
+|---|---|---|
+| 1 | Winner | Win a round of the season championship |
+| 2 | Qualifier | Qualify for the first round of the season championship |
+| 3 | Survivor | Complete round six of the season championship |
+| 4 | Made The Podium | Complete the season championship |
+| 5 | Season Champion | Complete the season championship in first place |
+| 6 | Perfection | Complete every event and season championship race in first place |
+| 7 | Right On Track | Win your first bonus round |
+| 8 | Moving Ahead | Win 6 bonus rounds |
+| 9 | Leading The Way | Win every bonus round |
+| 10 | Race Winner | Win your first race event |
+| 11 | Untouchable | Win a race event without crashing |
+| 12 | Split/Second | Win a race event by less than a second |
+| 13 | Eliminator | Win your first elimination event |
+| 14 | Eliminator Efficiency | Win an elimination event by being in 1st place at each elimination |
+| 15 | Rope A Dope | With 5 seconds or less on the clock, escape from last place and certain elimination (text cut off in game) |
+| 16 | Power Up | Trigger your first level 1 power play |
+| 17 | I Have The Power | Trigger your first level 2 power play |
+| 18 | Follow Me | In an event, change the track twice with a route changer power play |
+| 19 | Bully | In an event, wreck every rival with a power play |
+| 20 | Cheapskate | Use a shortcut that a rival has triggered |
+| 21 | Better Luck Next Time | Get wrecked by a shortcut that a rival has triggered |
+| 22 | Zero To Hero | Use a route changer to go from 8th to 1st place |
+| 23 | Frequent Flyer | In an event, wreck 3 rivals by crash landing a plane |
+| 24 | Swept Away | In an event, wreck 3 rivals by destroying a dam |
+| 25 | The Pain Train | In an event, wreck 3 rivals by derailing a train |
+| 26 | Shipwrecked | In an event, wreck 3 rivals by launching a ship sideways across the track |
+| 27 | High Pipe | In an event, wreck 3 rivals by demolishing a cooling tower |
+| 28 | Heavyweight | Wreck 1000 rivals with power plays |
+| 29 | High Five | Spend a total of five minutes airborne |
+| 30 | Great Explorer | Trigger a total of 50 route changer power plays |
+| 31 | Going The Distance | Drive a total of 1,081 miles |
+| 32 | The Time Is Right | Win your first season detonator event |
+| 33 | Beat The Team | Beat 1 minute 7 seconds on Construction Site in detonator |
+| 34 | Beat The Team II: The Revenge | Beat 1 minute 18 seconds on Power Plant in detonator |
+| 35 | Keep On Truckin' | Win your first season survival event |
+| 36 | Convoy | Overtake 12 trucks in a row without crashing in a survival event |
+| 37 | Fearless | Overtake 5 trucks in a row during sudden death in a survival event |
+| 38 | On The Run | Win your first season air strike event |
+| 39 | Clear Skies | Win your first season air revenge event |
+| 40 | Once, Twice, Three Times Evasive | Get three perfect waves in a row in either an air strike or air revenge event |
+| 41 | Start Me Up | Win an online event |
+| 42 | In Good Form | Get an online form of 75 or better |
+| 43 | Out Of Reach | Get an online form of 25 or better |
+| 44 | World Beater | Get an online form of 1 |
+| 45 | Giant Killer | Beat an opponent with an online form of 10 or better |
+| 46 | Team Blackrock | Beat a member of the development team or someone who has beaten them |
+| 47 | Have We Met Before? | Awarded to players who have played Pure |
+| 48 | Completionist | Awarded to players who have unlocked every decal |
 
 ## Controls
 
@@ -229,24 +289,77 @@ fresh profile is empty and sits inside `Controls`, not `Decals`.
 | `ControllersMap` | map id (`3` on PC, also on a fresh profile) | Confirmed name, meaning Guess |
 | map body | 32 blocks of `0x584` bytes; stored as 45 180 raw bytes, `Size` says 45 184 | Confirmed |
 
-A written block holds up to 69 records of five `u32`s: `input`, `device`,
-`type`, `value`, `action`. Two maps are written (57 records each); the remaining
-blocks are untouched memory and are ignored when their records stop looking
-plausible. `input` is a Windows virtual-key code for keyboard bindings
-(`38` = Up, `87` = W). `action` is the game's internal action id; **its name is
-not stored anywhere in the save**, so only the id and raw record are shown.
+A written block holds up to 69 records of five `u32`s. Each record carries **both** a keyboard key
+and a joypad input for one action:
 
-A fresh profile already carries both maps (57 records each, verified), so they are the game's
-defaults. Keyboard records have `device` `0x80` and `type` 2; for the arrow keys the `value` is
-a **heading in degrees**: Up `360`, Down `180`, Left `270`, Right `90` (`38`, `40`, `37`, `39`),
-with actions 4, 5, 6 and 10 and then a second binding of the same four keys to 26, 27, 28 and 29,
-both in the first map (verified; the action numbering is not otherwise understood). Other `device` values seen across the maps are
-`0`-`9` (pads and the like, not decoded).
+| Word | Library name | Meaning |
+|---|---|---|
+| 0 | `input` | keyboard key as a Windows virtual-key code, `0` = unbound |
+| 1 | `device` | joypad button or axis number |
+| 2 | `type` | joypad input kind: `0` button, `1` axis, `2` D-pad (hat), `3` none |
+| 3 | `value` | hat angle in degrees (Up `360`, Down `180`, Left `270`, Right `90`) |
+| 4 | `action` | action id; **its name is not stored in the save** |
+
+(The library's names for words 1-3 predate this and are kept for compatibility.)
+
+### Actions
+
+Matched against the in-game Controls screen, in its order: `42` Vehicle throttle, `43` Footbrake,
+`44` Turn left, `45` Turn right, `65` Powerplay level 1, `66` Powerplay level 2, `56` Look forward,
+`57` Look backward, `58` Look left, `59` Look right, `50` Switch camera, `52` Instant replay. The
+other ids are menu actions.
+
+### Keys
+
+A key is stored by its **physical position**, as the virtual-key code a US layout gives it (on a
+Hungarian keyboard the Y key stores `90`, `Z`, and `ű` stores `220`, `\`). Left and right Shift
+(`160`/`161`), Ctrl (`162`/`163`) and Alt (`164`/`165`) are distinct. Revised accepted letters,
+punctuation, Tab, Caps Lock, Space, Backspace, Insert, Delete, Home, End, Page Up/Down, arrows,
+F1-F12 and numpad 0-8. It rejected Enter, the extra ISO key, Scroll Lock, Pause, Num Lock and Menu;
+`` ` `` opens its console and Esc leaves the screen. Numpad 9, the numpad operators and most of the
+digit row were not tested. A key can only be bound once across all pages.
+
+### Joypad axes and buttons
+
+| Axis | Positive | Negative |
+|---|---|---|
+| Left stick X | 0 | 1 |
+| Left stick Y | 2 | 3 |
+| Z (triggers) | 4 | 5 |
+| Right stick X | 6 | 7 |
+| Right stick Y | 8 | 9 |
+
+Buttons count from 0 (the game's "Button 1" is `0`).
+
+### Which block is which
+
+**The blocks are not in a fixed order.** In Revised a block with keys for Keyboard 1 has `type` `3`
+throughout; blocks with joypad inputs hold the Keyboard 0 keys together with Joypad 0. Editing
+Joypad 0 changed the joypad words of the block holding Keyboard 0's keys. Revised wrote a third
+block identical to the first, whose purpose is not known.
+
+### Defaults
+
+A new **Revised** profile has no bindings in the file at all (`ControllersMap` is junk) until the
+Controls screen has been opened and left. It then writes these defaults:
+
+| Action | Keyboard 0 | Keyboard 1 | Joypad 0 |
+|---|---|---|---|
+| Throttle / brake | Up / Down | W / S | Z negative / positive |
+| Turn left / right | Left / Right | A / D | X negative / positive |
+| Powerplay 1 / 2 | Right Ctrl / Right Shift | 1 / 2 | Button 1 / 2 |
+| Look forward / back | Numpad 8 / 2 | T / G | Right Y negative / positive |
+| Look left / right | Numpad 4 / 6 | F / H | Right X negative / positive |
+| Camera / replay | C / P | Q / R | Button 4 / 5 |
+
+The fresh **retail** profile (`fresh.sav`) has two blocks, with W/S/A/D, Right Shift / Right Ctrl,
+arrows to look (look forward unbound, look back Down), C and Tab on the first. Whether that is
+retail's own default or depends on how the profile was captured is not checked.
 
 ## Sections kept verbatim
 
 the controller map body (45 180 bytes, the only region a fresh profile leaves raw besides
-the eight championship blocks), the decal bitmap and any block the parser cannot place
+the eight championship blocks), the decal array and any block the parser cannot place
 are kept as raw bytes and counted in the Advanced panel. The championship blocks, the
 `TrackRecords` records and the takedown table are decoded by position
 (they stay in the payload byte for byte). The page never fails on an unknown save: it
@@ -276,6 +389,20 @@ not written — setting `progFlags`/`newQuickPlayTracks`/`newQuickPlayGameModes`
 `playedGameModesStr` in one go made the retail game crash while reading the
 profile at boot, so it is left for a later investigation. It is not needed for
 the cars.
+
+## What playing writes (Revised, new profile)
+
+| Step | Changes |
+|---|---|
+| Entering a name | the file is created, `_<hex(name)>.sav` |
+| Pressing Start on an existing profile | the file is only read, although a save icon shows |
+| Finishing the tutorial | `HasPlayedTutorial`, `HudSlowMoFlags` |
+| Watching an episode's intro video | nothing until the next write (`PlayedComingUpMovie`) |
+| Picking a car for an event | `FavouriteVehicle0` |
+| Finishing a season race | that event's `Position` (place from 0), `Score` and `Time`; `mLastEventsFinishingPositions`; episode and total stats; `RaceDCB`; quick-race reminders; `playedGameModesStr` `quickrace`; track records; earned decals |
+
+No credits value and no car unlock flag changed in two won races, although the game awarded 50
+credits and later announced a new car. Both are derived from the results.
 
 ## Cars, credits and unlocks
 
