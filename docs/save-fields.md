@@ -129,7 +129,7 @@ Two readings remain Guess:
 | `Episode0..Episode11` | one node per episode | Confirmed |
 | `Event0..Event5` | one node per event | Confirmed |
 | `Position`, `Score` | event result; `-1` (`0xFFFFFFFF`) when not played, as on every event of a fresh profile (verified) | values Confirmed, meaning Guess |
-| `Time` | a time of the **latest** finished attempt, in seconds; `-1` means "not played", any positive value counts as played (`0.1` is what unlockers write) | Confirmed for "played". It is **not** the race time (a 4:06.75 two-lap race stored `130.32`); probably one lap, unconfirmed |
+| `Time` | a float; `-1` means "not played", any positive value counts as played (`0.1` is what unlockers write) | Confirmed for "played". What the number holds is **unknown**: it is not the race time (a 4:06.75 race stored `130.32`), and it changes for finished events that were not played again |
 | `ShownUnlockedAnim` | unlock animation already played | Confirmed; fresh profile: `true` for events 0-3 (the four Qualifiers) and `false` for 4-5 (Extra, Championship) in **every** episode, including locked ones (verified) |
 | `Episode` (child of an episode) | that episode's counters | Confirmed |
 | `PlayOrder` | order the episode was played in; `-1` when unplayed | Confirmed; fresh profile: `0` for Episode0, `-1` for the other eleven (verified) |
@@ -409,8 +409,8 @@ the cars.
 No credits value and no car unlock flag changed in two won races, although the game awarded 50
 credits and later announced a new car. Both are derived from the results.
 
-Replaying a finished event keeps the best `Position` (a 2nd place left a 1st in place) but
-overwrites `Time`. Restarting a finished event and then quitting also overwrote `Time`.
+Replaying a finished event keeps the best `Position` (a 2nd place left a 1st in place). `Time`
+values of finished events also change between writes without those events being played.
 
 ## Cars, credits and unlocks
 
