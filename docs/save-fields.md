@@ -424,9 +424,11 @@ finishing positions; neither Survival run did. `Time`
 values also change without the event being played: in every such case seen it was the event
 finished just before, rewritten in a later write, though not every finished event is rewritten.
 
-An Elite Race finished without qualifying ("did not qualify") stores the `Position`, `Time` and
-recent finishing position, and a better place replaces a worse one (8th, then 7th), but it pays no
-credits and writes nothing to the championship table or leaderboard.
+Only the top three qualify in an Elite Race (1st and 2nd seen, 3rd qualified and paid 30; 4th to 8th
+did not). A finish that does not qualify ("did not qualify") stores the `Position`, `Time` and
+recent finishing position, and a better place replaces a worse one (8th, 7th, 5th, 4th), but it pays
+no credits and writes nothing to the championship table or leaderboard. A qualifying place adds
+`8 - place` points (counted from 0), as 3rd added 6.
 
 The second Elite Race filled column 2 of `championshipTable`, matching its episode node
 (`Episode2`) and not the order played.
