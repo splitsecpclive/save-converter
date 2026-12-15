@@ -434,9 +434,10 @@ The second Elite Race filled column 2 of `championshipTable`, matching its episo
 Career credits at the first five car unlocks seen in play were 100, 200, 300, 400 and 500, as the
 thresholds below say.
 
-An episode's Elite Race is unlocked by credits (the game counts down to it): the first opened at
-150 credits, and on entering the fourth episode with 570 it showed 150 credits to go. Whether it
-counts career credits or credits earned in the episode is not known.
+An episode's Elite Race is unlocked by career credits, and the game counts down to it: the first
+opened at 150, and the fourth episode's showed 150 to go at 570 credits, dropped by exactly what was
+earned (100, 70, 20) and opened at 750 after a win in another episode, so credits earned anywhere
+count.
 
 ## Cars, credits and unlocks
 
