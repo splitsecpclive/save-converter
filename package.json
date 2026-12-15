@@ -24,6 +24,6 @@
   },
   "packageManager": "pnpm@11.22.0",
   "dependencies": {
-    "@splitsecpclive/save-format": "^1.2.0"
+    "@splitsecpclive/save-format": "^1.2.1"
   }
 }
