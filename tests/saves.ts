@@ -10,7 +10,9 @@ export const STORY_DECALS = [1, 2, 7, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 32
 /** A career in progress: results in a few episodes, a championship, records and decals. */
 export function story(variant: Variant = 'retail'): SaveBuilder {
   const b = SaveBuilder.fresh(variant)
+    .defaultControls()
     .onlineLogin('Placeholder')
+    .favouriteVehicle(0, 'Musclecar_01')
     .set('SeasonMode/CurrentEpisode', 3)
     .lastPositions([2, 0, 1, 0, 0])
     .championship({

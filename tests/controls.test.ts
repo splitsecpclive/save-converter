@@ -22,16 +22,18 @@ describe('key codes', () => {
 /** The first twelve: throttle, brake, left, right, powerplay 1 and 2, look ×4, camera, replay. */
 const order = [42, 43, 44, 45, 65, 66, 56, 57, 58, 59, 50, 52];
 const list = (map: Record<number, number>) => order.map((id) => map[id]);
+/** A new profile after the Controls screen was opened, which is when the game stores its defaults. */
 const built = (variant: Variant) => {
-  const b = SaveBuilder.fresh(variant);
+  const b = SaveBuilder.fresh(variant).defaultControls();
   return { variant, payload: b.payload() };
 };
 
-describe('a new profile', () => {
-  it('reads the two keyboard pages a new profile stores', () => {
+describe('a new profile with its default controls', () => {
+  it('reads the two keyboard pages the game stores by default', () => {
+    // The same on a new Steam profile and on a new Revised one.
     const [zero, one] = readLayout(built('revised').payload)!;
-    expect(list(zero)).toEqual([87, 83, 65, 68, 161, 163, 38, 40, 37, 39, 67, 9]);
-    expect(list(one)).toEqual([0, 0, 0, 0, 49, 50, 84, 71, 70, 72, 81, 82]);
+    expect(list(zero)).toEqual([38, 40, 37, 39, 163, 161, 104, 98, 100, 102, 67, 80]);
+    expect(list(one)).toEqual([87, 83, 65, 68, 49, 50, 84, 71, 70, 72, 81, 82]);
   });
 
   it('changes only the key words', () => {
@@ -40,8 +42,9 @@ describe('a new profile', () => {
     layout[0][42] = 73;
     const out = writeLayout(payload, layout);
     const changed = [...out].flatMap((byte, i) => (byte === payload[i] ? [] : [i]));
-    expect(changed.length).toBeGreaterThan(0);
-    expect(changed.length).toBeLessThanOrEqual(2);
+    // One key word in the one set that carries it (a Revised profile has a third, identical set
+    // and changes two bytes).
+    expect(changed).toHaveLength(1);
     const reread = decodeSave(encodePayload(variant, out)).payload;
     expect(readLayout(reread)![0][42]).toBe(73);
     const joypad = (p: Uint8Array) => parseSave(p).controls.configs.map((c) => c.bindings.map((b) => [b.device, b.type, b.value, b.action]));
@@ -68,9 +71,8 @@ describe('a retail save', () => {
 });
 
 describe('a save the game has not written bindings to', () => {
-  it('has no layout', () => {
-    const b = SaveBuilder.fresh('revised').setBindings(0, []).setBindings(1, []);
-    expect(readLayout(b.payload())).toBeNull();
+  it('has no layout: a new profile stores none until the Controls screen has been opened', () => {
+    expect(readLayout(SaveBuilder.fresh('revised').payload())).toBeNull();
   });
 });
 
