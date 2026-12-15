@@ -120,15 +120,15 @@ Two readings remain Guess:
 |---|---|---|
 | `Version` | `1.04` in the samples | Confirmed |
 | `CurrentEpisode` | 0-based episode the profile is on | Confirmed |
-| `RaceDCB`, `ChopperDCB`, `NemesisDCB`, `TimeTrialDCB` | per-mode difficulty modifiers | floats, `0` on a fresh profile (verified). In play `RaceDCB` rose with each win (0.03 after the first, 0.30 after eight results) and `TimeTrialDCB` went to 0.06 on the first Detonator win; restarting a won race and quitting took `RaceDCB` back down. "Difficulty modifier" is still a Guess |
-| `mLastEventsFinishingPositions[0..4]` | finishing places of the last five events, counted from 0 | five slots; `-1` (`0xFFFFFFFF`) = none, as on a fresh profile (verified). Newest first: a new result goes into slot 0, the others shift down and the oldest is dropped (verified in play: `[1,0,0,0,0]` became `[0,1,0,0,0]` after a win) |
+| `RaceDCB`, `ChopperDCB`, `NemesisDCB`, `TimeTrialDCB` | per-mode difficulty modifiers | floats, `0` on a fresh profile (verified). In play `RaceDCB` rose with each win (0.03 after the first, 0.30 after eight results) and `TimeTrialDCB` went to 0.06 on the first Detonator win; restarting a won race and quitting took `RaceDCB` back down, and a 7th place in Survival took `NemesisDCB` to -0.12. "Difficulty modifier" is still a Guess |
+| `mLastEventsFinishingPositions[0..4]` | finishing places of recent events, counted from 0 | five slots; `-1` (`0xFFFFFFFF`) = none, as on a fresh profile (verified). Newest first: a new result goes into slot 0, the others shift down and the oldest is dropped (verified in play: `[1,0,0,0,0]` became `[0,1,0,0,0]` after a win). A Survival result did not enter the list; whether Detonator results do is not known |
 | `progFlags` → `ESPF_UNLOCKED_QUICK_PLAY_TRACK`, `…_GAME_MODE` | a quick-play track / mode has been unlocked | Confirmed: set the first time the season unlocked one (Detonator, then the Airplane Graveyard track) |
 | `newQuickPlayTracks` | one bool per track (19 named tracks); set when the season unlocks it for quick play | Confirmed for setting (`GraveyardB`); when the game clears it is not seen |
 | `newQuickPlayGameModes` | one bool per mode (25 named modes); set when the season unlocks it for quick play | Confirmed for setting (`TimeTrial`); when the game clears it is not seen |
-| `playedGameModesStr` | `0PLAYER`, `1PLAYER`, … each with 25 lowercase mode bools | names Confirmed; "played" Confirmed: season events set `quickrace` (race), `elimination`, `champrace` (Elite Race) and `timetrial` (Detonator) |
+| `playedGameModesStr` | `0PLAYER`, `1PLAYER`, … each with 25 lowercase mode bools | names Confirmed; "played" Confirmed: season events set `quickrace` (race), `elimination`, `champrace` (Elite Race) and `timetrial` (Detonator) and `nemesis` (Survival) |
 | `Episode0..Episode11` | one node per episode | Confirmed |
 | `Event0..Event5` | one node per event | Confirmed |
-| `Position`, `Score` | event result; `-1` (`0xFFFFFFFF`) when not played, as on every event of a fresh profile (verified) | values Confirmed, meaning Guess |
+| `Position`, `Score` | event result; `-1` (`0xFFFFFFFF`) when not played, as on every event of a fresh profile (verified). `Position` is the place counted from 0 (a 7th place stored `6`); `Score` is the points in a Survival event (`16805`) and `0` in races | Confirmed |
 | `Time` | a float; `-1` means "not played", any positive value counts as played (`0.1` is what unlockers write) | Confirmed for "played". What the number holds is **unknown**: it is not the race time (a 4:06.75 race stored `130.32`), and it changes for finished events that were not played again |
 | `ShownUnlockedAnim` | unlock animation already played | Confirmed; fresh profile: `true` for events 0-3 (the four Qualifiers) and `false` for 4-5 (Extra, Championship) in **every** episode, including locked ones (verified) |
 | `Episode` (child of an episode) | that episode's counters | Confirmed |
@@ -169,7 +169,7 @@ Menu names, where known. Tracks: `airport_test_03A` Airport Terminal, `docksA` D
 Ferry Wharf, `docksC` Port Bridge, `DowntownA` Downtown Central, `DowntownB` Expressway,
 `DowntownC` Construction Site, `PowerplantA` Power Plant, `PowerplantB` Storm Drain, `GraveyardA`
 Canyon, `GraveyardB` Airplane Graveyard (the community server's lobby table). Modes: `TimeTrial` is
-Detonator and `ChampRace` the Elite Race. The `EpisodeN` nodes are not numbered in the order played:
+Detonator, `Nemesis` Survival and `ChampRace` the Elite Race. The `EpisodeN` nodes are not numbered in the order played:
 after episode 0 the game offers a choice, and "Big Rig Boom" is `Episode2`.
 
 ## Garage
@@ -223,8 +223,9 @@ only five resolve to names in the executable (`LH0`, `RS0`, `LH2`, `LH4`, `RS8`,
 positions 0, 1, 4, 8 and 17). A set `RS` value is **`100000000 - best time`, with the time
 in hundredths of a second** (so a faster time gives a bigger number), and it is the whole
 event's time: Confirmed against the game's 4:10.76, then 4:06.75 after an improvement, on a
-two-lap race, and 1:20.11 in Detonator. What an `LH` value holds is not known. The library
-exposes them as `trackRecords.records`.
+two-lap race, and 1:20.11 in Detonator. For a points event (Survival) the `RS` value is the
+best score itself (`16805`). What an `LH` value holds is not known. The library exposes them
+as `trackRecords.records`.
 
 **`Decals`** has only `HasPureSave` (bool). The earned decals are not stored here: see below.
 
