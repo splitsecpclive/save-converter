@@ -42,13 +42,18 @@ describe('decals', () => {
 });
 
 const story = resolve(__dirname, '..', 'research/samples/story_pc.sav');
-describe.skipIf(!existsSync(story))('a played story save', () => {
+const load = () => {
   const decoded = decodeSave(new Uint8Array(readFileSync(story)));
-  const parsed = parseSave(decoded.payload);
+  return { payload: decoded.payload, parsed: parseSave(decoded.payload) };
+};
+
+describe.skipIf(!existsSync(story))('a played story save', () => {
   it('lists the decals earned in play', () => {
-    expect(unlockedDecals(decoded.payload, parsed)).toEqual([1, 2, 7, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 32, 35, 40]);
+    const { payload, parsed } = load();
+    expect(unlockedDecals(payload, parsed)).toEqual([1, 2, 7, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 32, 35, 40]);
   });
   it('has championship standings and best results', () => {
+    const { parsed } = load();
     const top = [...parsed.season.championship.leaderboard].sort((a, b) => b.points - a.points)[0];
     expect(top.points).toBe(29);
     expect(bestResults(parsed.trackRecords.records).length).toBeGreaterThan(5);
