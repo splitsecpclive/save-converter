@@ -430,7 +430,7 @@ credits and writes nothing to the championship table or leaderboard.
 The second Elite Race filled column 2 of `championshipTable`, matching its episode node
 (`Episode2`) and not the order played.
 
-Career credits at the first four car unlocks seen in play were 100, 200, 300 and 400, as the
+Career credits at the first five car unlocks seen in play were 100, 200, 300, 400 and 500, as the
 thresholds below say.
 
 ## Cars, credits and unlocks
